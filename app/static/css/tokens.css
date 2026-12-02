@@ -1,0 +1,84 @@
+/* ==========================================================
+   Neon Mind Arcade - design tokens
+   Direction: Neon Arcade Lab
+   Base is deep indigo (not pure black) so neon colors glow
+   without harsh contrast. Each cognitive skill owns one neon.
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --night-900: #0d0722;   /* page background */
+  --night-800: #150c35;   /* panels */
+  --night-700: #1f1450;   /* raised surfaces, tiles at rest */
+  --night-600: #2f2078;   /* borders, dividers */
+
+  /* Text */
+  --text: #f3eeff;
+  --text-dim: #b6abdf;
+  --text-faint: #8478b8;
+
+  /* Skill neons: one per cognitive skill */
+  --memory: #2ff3e0;      /* cyan    - memory */
+  --attention: #ff3ea5;   /* magenta - attention */
+  --creativity: #ffb627;  /* amber   - creativity */
+  --problem: #9dff3a;     /* lime    - problem solving */
+  --learning: #8c9bff;    /* periwinkle - learning */
+
+  /* Feedback */
+  --success: #9dff3a;
+  --danger: #ff5470;
+
+  /* Glow helper: use as box-shadow with a skill color */
+  --glow-soft: 0 0 12px;
+  --glow-strong: 0 0 22px;
+
+  /* Typography */
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale (body is readable, display is used sparingly) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --display-sm: 0.875rem;
+  --display-md: 1.125rem;
+  --display-lg: 1.75rem;
+  --display-xl: clamp(1.5rem, 5vw, 2.75rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Shape: arcade cabinet feel, chunky and slightly cut */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --border: 2px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 120ms;
+  --normal: 240ms;
+
+  /* Layout */
+  --content-width: 68rem;
+  --tap-min: 48px;
+}
+
+/* Skill theming: add a skill class to any component and it picks up that neon */
+.skill-memory     { --accent: var(--memory); }
+.skill-attention  { --accent: var(--attention); }
+.skill-creativity { --accent: var(--creativity); }
+.skill-problem    { --accent: var(--problem); }
+.skill-learning   { --accent: var(--learning); }
+
+:root { --accent: var(--memory); }

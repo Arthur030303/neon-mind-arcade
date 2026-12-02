@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Style guide - Neon Mind Arcade{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Style guide</h1>
+    <p class="dim">Every color, font and component in Neon Mind Arcade. Build new games from these pieces.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <h2>Skill colors</h2>
+    <p class="dim">Each cognitive skill owns one neon. Add its class (for example skill-memory) to any component.</p>
+    <div class="swatches">
+      <div class="swatch"><b style="background: var(--memory)"></b><span>Memory<br>#2ff3e0</span></div>
+      <div class="swatch"><b style="background: var(--attention)"></b><span>Attention<br>#ff3ea5</span></div>
+      <div class="swatch"><b style="background: var(--creativity)"></b><span>Creativity<br>#ffb627</span></div>
+      <div class="swatch"><b style="background: var(--problem)"></b><span>Problem solving<br>#9dff3a</span></div>
+      <div class="swatch"><b style="background: var(--learning)"></b><span>Learning<br>#8c9bff</span></div>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Surfaces</h2>
+    <div class="swatches">
+      <div class="swatch"><b style="background: var(--night-900)"></b><span>Night 900<br>Page</span></div>
+      <div class="swatch"><b style="background: var(--night-800)"></b><span>Night 800<br>Panels</span></div>
+      <div class="swatch"><b style="background: var(--night-700)"></b><span>Night 700<br>Raised</span></div>
+      <div class="swatch"><b style="background: var(--night-600)"></b><span>Night 600<br>Borders</span></div>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Type</h2>
+    <h1>Display XL</h1>
+    <h2>Display large</h2>
+    <h3>Display medium</h3>
+    <p>Body text uses Chakra Petch. It stays readable at small sizes, while Press Start 2P is kept for headings and buttons.</p>
+    <p class="dim">Dimmed body text for supporting information.</p>
+
+    <h2 style="margin-top: var(--space-7);">Buttons</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+      <button class="btn skill-memory">Play</button>
+      <button class="btn skill-attention">Play</button>
+      <button class="btn skill-creativity">Play</button>
+      <button class="btn skill-problem">Play</button>
+      <button class="btn btn-ghost skill-learning">Ghost</button>
+      <button class="btn" disabled>Disabled</button>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Game card</h2>
+    <div class="grid-cards">
+      <article class="game-card skill-problem">
+        <span class="badge">Problem solving</span>
+        <h3>Game title</h3>
+        <p>One sentence on what you do in this game.</p>
+        <button class="btn">Play</button>
+      </article>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Memory tiles</h2>
+    <p class="dim">Rest, lit, correct and wrong states. Click the tiles to see the press feedback.</p>
+    <div class="tile-grid" style="--cols: 4;">
+      <button class="tile" aria-label="Tile at rest"></button>
+      <button class="tile is-lit" aria-label="Lit tile"></button>
+      <button class="tile is-correct" aria-label="Correct tile"></button>
+      <button class="tile is-wrong" aria-label="Wrong tile"></button>
+    </div>
+
+    <h2 style="margin-top: var(--space-7);">Stats and progress</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4);">
+      <div class="stat skill-memory"><div class="stat-value">12</div><div class="stat-label">Round</div></div>
+      <div class="stat skill-attention"><div class="stat-value">5x5</div><div class="stat-label">Grid</div></div>
+      <div class="stat skill-creativity"><div class="stat-value">2,480</div><div class="stat-label">Best score</div></div>
+    </div>
+    <div class="progress skill-memory" style="--value: 62%; max-width: 28rem;" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+
+    <h2 style="margin-top: var(--space-7);">Science card</h2>
+    <div class="science-card skill-memory" style="max-width: 40rem;">
+      <h3>The science</h3>
+      <p>Memory Tiles is based on the Corsi block-tapping task, a standard test of spatial working memory.</p>
+      <p class="cite">Add the original paper citation here for every game.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

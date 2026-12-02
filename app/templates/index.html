@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Train your brain. Play it like an arcade.</h1>
+    <p class="dim">
+      Short games built on real cognitive science tasks. Each one shows the research
+      behind it, so you know what you are practicing.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="grid-cards">
+
+      <article class="game-card skill-memory">
+        <span class="badge">Memory</span>
+        <h3>Memory Tiles</h3>
+        <p>Watch the tiles light up, then tap them back from memory. Classic or endless.</p>
+        <button class="btn" disabled>Coming soon</button>
+      </article>
+
+      <article class="game-card skill-attention">
+        <span class="badge">Attention</span>
+        <h3>Go / No-Go</h3>
+        <p>Tap fast on the right signal, hold back on the wrong one.</p>
+        <button class="btn" disabled>Planned</button>
+      </article>
+
+      <article class="game-card skill-creativity">
+        <span class="badge">Creativity</span>
+        <h3>Alt Uses</h3>
+        <p>How many new uses can you invent for an everyday object?</p>
+        <button class="btn" disabled>Planned</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

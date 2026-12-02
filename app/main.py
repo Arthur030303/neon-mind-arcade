@@ -1,3 +1,5 @@
+"""Neon Mind Arcade: FastAPI app entry point."""
+
 from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
@@ -8,6 +10,14 @@ app = FastAPI(title="Neon Mind Arcade")
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=BASE / "templates")
 
+
 @app.get("/")
 def home(request: Request):
+    """Render the home page with the game cards."""
     return templates.TemplateResponse(request, "index.html")
+
+
+@app.get("/style-guide")
+def style_guide(request: Request):
+    """Render the design system preview page."""
+    return templates.TemplateResponse(request, "style-guide.html")

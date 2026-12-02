@@ -1,0 +1,270 @@
+/* ==========================================================
+   Neon Mind Arcade - components
+   Requires tokens.css
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: var(--space-7); }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% -10%, rgba(255, 62, 165, 0.16), transparent 50%),
+    radial-gradient(ellipse at 90% 0%, rgba(47, 243, 224, 0.12), transparent 45%),
+    var(--night-900);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 var(--space-4);
+  letter-spacing: 0;
+}
+h1 { font-size: var(--display-xl); }
+h2 { font-size: var(--display-lg); }
+h3 { font-size: var(--display-md); }
+
+p { margin: 0 0 var(--space-4); max-width: 65ch; }
+a { color: var(--memory); text-underline-offset: 3px; }
+
+.container {
+  width: min(100% - var(--space-5) * 2, var(--content-width));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-7); }
+.dim { color: var(--text-dim); }
+
+/* Focus: always visible */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Site header ---------- */
+.site-header {
+  border-bottom: var(--border) solid var(--night-600);
+  background: rgba(13, 7, 34, 0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: var(--space-4);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+/* The logo mark is a 2x2 tile grid: the signature motif of the whole site */
+.logo-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 12px);
+  gap: 3px;
+}
+.logo-mark i { width: 12px; height: 12px; border-radius: 3px; display: block; }
+.logo-mark i:nth-child(1) { background: var(--memory);    box-shadow: var(--glow-soft) var(--memory); }
+.logo-mark i:nth-child(2) { background: var(--attention); box-shadow: var(--glow-soft) var(--attention); }
+.logo-mark i:nth-child(3) { background: var(--creativity);box-shadow: var(--glow-soft) var(--creativity); }
+.logo-mark i:nth-child(4) { background: var(--problem);   box-shadow: var(--glow-soft) var(--problem); }
+
+.nav { display: flex; gap: var(--space-4); }
+.nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+.nav a:hover { color: var(--text); background: var(--night-700); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --accent-btn: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-5);
+  color: var(--night-900);
+  background: var(--accent-btn);
+  border: var(--border) solid var(--accent-btn);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent-btn) 55%, #000),
+              var(--glow-soft) color-mix(in srgb, var(--accent-btn) 60%, transparent);
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent-btn) 55%, #000);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-btn);
+  box-shadow: none;
+}
+.btn-ghost:hover { background: color-mix(in srgb, var(--accent-btn) 14%, transparent); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ---------- Game card ---------- */
+.game-card {
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: border-color var(--normal) var(--ease), box-shadow var(--normal) var(--ease);
+}
+.game-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--glow-strong) color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.game-card h3 { color: var(--accent); margin: 0; }
+.game-card p { margin: 0; color: var(--text-dim); }
+.game-card .btn { margin-top: auto; align-self: flex-start; }
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-5);
+}
+
+/* Skill badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  border: var(--border) solid var(--accent);
+  border-radius: 999px;
+  padding: 2px var(--space-3);
+  width: fit-content;
+}
+.badge::before {
+  content: "";
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--glow-soft) var(--accent);
+}
+
+/* ---------- Memory tile (the signature component) ---------- */
+.tile {
+  --accent: var(--memory);
+  aspect-ratio: 1;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  background: var(--night-700);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--fast) var(--ease),
+              box-shadow var(--fast) var(--ease),
+              transform var(--fast) var(--ease),
+              border-color var(--fast) var(--ease);
+}
+.tile:hover { border-color: var(--accent); }
+.tile:active { transform: scale(0.95); }
+
+.tile.is-lit {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: var(--glow-strong) var(--accent);
+}
+.tile.is-correct {
+  background: var(--success);
+  border-color: var(--success);
+  box-shadow: var(--glow-soft) var(--success);
+}
+.tile.is-wrong {
+  background: var(--danger);
+  border-color: var(--danger);
+  box-shadow: var(--glow-soft) var(--danger);
+}
+.tile:disabled { cursor: default; }
+
+.tile-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  width: min(100%, 28rem);
+}
+
+/* ---------- Stats and progress ---------- */
+.stat {
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  min-width: 7rem;
+}
+.stat-value { font-family: var(--font-display); font-size: var(--display-md); color: var(--accent); }
+.stat-label { font-size: var(--text-xs); color: var(--text-dim); }
+
+.progress {
+  height: 14px;
+  background: var(--night-700);
+  border: var(--border) solid var(--night-600);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  width: var(--value, 0%);
+  background: var(--accent);
+  box-shadow: var(--glow-soft) var(--accent);
+  transition: width var(--normal) var(--ease);
+}
+
+/* ---------- Science card: every game gets one ---------- */
+.science-card {
+  background: var(--night-800);
+  border: var(--border) dashed var(--night-600);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+}
+.science-card h3 { font-size: var(--display-sm); color: var(--accent); }
+.science-card p { font-size: var(--text-sm); margin-bottom: var(--space-2); }
+.science-card .cite { font-size: var(--text-xs); color: var(--text-faint); }
+
+/* ---------- Swatches (style guide only) ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-3); }
+.swatch {
+  border-radius: var(--radius-md);
+  border: var(--border) solid var(--night-600);
+  overflow: hidden;
+  font-size: var(--text-xs);
+}
+.swatch b { display: block; height: 56px; }
+.swatch span { display: block; padding: var(--space-2) var(--space-3); background: var(--night-800); }
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .btn:hover, .tile:active { transform: none; }
+}
