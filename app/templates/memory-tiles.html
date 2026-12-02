@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Memory Tiles - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/memory-tiles/memory-tiles.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-memory">
+  <div class="container">
+    <h1>Memory Tiles</h1>
+    <p class="dim">Tiles light up for a moment. Remember where they were, then tap them back.</p>
+
+    <!-- Mode select -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-memory">
+        <span class="badge">Classic</span>
+        <h3>10 rounds</h3>
+        <p>The grid grows from 3x3 up to 5x5 (25 tiles). Clear all 10 rounds to win.</p>
+        <button class="btn skill-memory" data-mode="classic">Play classic</button>
+      </article>
+
+      <article class="game-card skill-attention">
+        <span class="badge">Endless</span>
+        <h3>How far can you go?</h3>
+        <p>Every 3 rounds the pattern gets harder. Play until you run out of lives.</p>
+        <button class="btn skill-attention" data-mode="endless">Play endless</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="hud-round">1</div><div class="stat-label" id="hud-round-label">Round</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-lives">3</div><div class="stat-label">Lives</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+      <div id="board" class="tile-grid board"></div>
+
+      <button id="quit" class="btn btn-ghost skill-memory">Quit to menu</button>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="end-actions">
+        <button id="again" class="btn skill-memory">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-memory">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-memory">
+      <h3>The science</h3>
+      <p>
+        Memory Tiles trains visuo-spatial working memory: holding a pattern of locations in mind
+        and reproducing it. It is inspired by the Visual Patterns Test and the Corsi block-tapping task,
+        both standard tools in cognitive psychology.
+      </p>
+      <p>
+        Honest note: practice reliably improves performance on this kind of task. How much it
+        transfers to everyday memory is still debated, so treat it as focused practice and a fun
+        way to track your own progress.
+      </p>
+      <p class="cite">
+        Della Sala, Gray, Baddeley, Allamano and Wilson (1999), Neuropsychologia. Corsi (1972).
+        Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/memory-tiles/memory-tiles.js') }}"></script>
+{% endblock %}

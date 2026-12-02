@@ -21,3 +21,8 @@ def home(request: Request):
 def style_guide(request: Request):
     """Render the design system preview page."""
     return templates.TemplateResponse(request, "style-guide.html")
+
+@app.get("/games/memory-tiles")
+def memory_tiles(request: Request):
+    """Render the Memory Tiles game."""
+    return templates.TemplateResponse(request, "memory-tiles.html")

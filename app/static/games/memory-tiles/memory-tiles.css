@@ -1,0 +1,34 @@
+/* Memory Tiles: game-specific styles. Uses tokens.css and components.css. */
+
+/* The hidden attribute must win over component display rules */
+[hidden] { display: none !important; }
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.status {
+  font-size: var(--text-lg);
+  min-height: 2em;
+  color: var(--text);
+}
+
+.board {
+  margin: 0 auto var(--space-5);
+}
+
+/* Tiles are not clickable while the pattern is showing */
+.board.is-locked .tile { pointer-events: none; }
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5.5rem; flex: 1; }
+}
