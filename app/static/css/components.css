@@ -268,3 +268,16 @@ a { color: var(--memory); text-underline-offset: 3px; }
   }
   .btn:hover, .tile:active { transform: none; }
 }
+
+/* ---------- Global helpers (added with Go / No-Go) ---------- */
+
+/* The hidden attribute must always win over component display rules */
+[hidden] { display: none !important; }
+
+/* Buttons that are links (for example "Play" on a game card) */
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

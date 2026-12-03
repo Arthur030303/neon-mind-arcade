@@ -1,25 +1,33 @@
 /* Memory Tiles
- * Two modes:
- *  - classic: 10 fixed rounds, grid grows from 3x3 up to 5x5 (25 tiles)
- *  - endless: difficulty goes up every 3 rounds, play until out of lives
- * Flow: menu -> show pattern -> recall -> round result -> next round / end
+ * Three modes:
+ *  - classic: 15 fixed rounds, grid grows from 3x3 up to 5x5 (25 tiles)
+ *  - endless: difficulty goes up every 3 rounds, grid grows up to 7x7, play until out of lives
+ *  - twist:   memorize, then the whole grid rotates, then recall where the tiles went
+ * Flow: menu -> show pattern -> (twist: rotate) -> recall -> round result -> next round / end
  */
 (() => {
   "use strict";
 
   const MAX_LIVES = 3;
-  const ROUNDS_PER_LEVEL = 3; // endless: difficulty step
+  const ROUNDS_PER_LEVEL = 3; // endless and twist: difficulty step
+  const TURN_MS = 1000;       // must match the CSS transition on .board-wrap
+  const TURN_LEAD_MS = 1000;  // how long the turn sign shows before the grid starts to turn
 
-  // Classic: [grid size, lit tiles] for each of the 10 rounds
+  // Classic: [grid size, lit tiles] for each round. Tune these numbers freely.
   const CLASSIC_ROUNDS = [
     [3, 3], [3, 4], [3, 5],
-    [4, 5], [4, 6], [4, 7],
-    [5, 7], [5, 8], [5, 9], [5, 10],
+    [4, 5], [4, 6], [4, 7], [4, 8],
+    [5, 8], [5, 9], [5, 10], [5, 11], [5, 12], [5, 13], [5, 14], [5, 15],
   ];
 
-  // Endless: [grid size, lit tiles] for the first levels, then it keeps adding tiles
-  const ENDLESS_LEVELS = [[3, 3], [3, 4], [4, 4], [4, 5], [4, 6], [5, 6], [5, 7]];
-  const ENDLESS_MAX_LIT = 14;
+  // Endless
+  const ENDLESS_MAX_SIZE = 7;   // 7x7 = 49 tiles
+  const ENDLESS_MAX_LIT = 26;
+  // Twist
+  const TWIST_MAX_SIZE = 5;
+  const TWIST_MAX_LIT = 12;
+  // Largest share of the grid that may be lit before the grid grows
+  const MAX_DENSITY = 0.4;
 
   // ---------- DOM ----------
   const $ = (id) => document.getElementById(id);
@@ -27,6 +35,9 @@
   const game = $("game");
   const end = $("end");
   const board = $("board");
+  const boardWrap = $("board-wrap");
+  const turnSign = $("turn-sign");
+  const turnLabel = $("turn-label");
   const status = $("status");
   const hud = {
     round: $("hud-round"),
@@ -69,22 +80,53 @@
   }
 
   // ---------- Difficulty ----------
+  // Smallest grid whose lit tiles stay under MAX_DENSITY (or the size cap)
+  function sizeFor(lit, maxSize) {
+    for (let n = 3; n < maxSize; n++) {
+      if (n * n * MAX_DENSITY >= lit) return n;
+    }
+    return maxSize;
+  }
+
+  // Twist: one or two rotations. Bigger angles and double turns appear as you level up.
+  function pickTurns(level) {
+    const options = level < 2 ? [90, -90] : [90, -90, 180];
+    const count = level >= 5 ? 2 : 1;
+    let turns;
+    do {
+      turns = Array.from({ length: count }, () => options[Math.floor(Math.random() * options.length)]);
+    } while (count > 1 && (((turns[0] + turns[1]) % 360) + 360) % 360 === 0); // no turns that cancel out
+    return turns;
+  }
+
   function getConfig(mode, round) {
     if (mode === "classic") {
       const [size, lit] = CLASSIC_ROUNDS[round - 1];
-      return { size, lit, level: round, showMs: 900 + lit * 250 };
+      return { size, lit, level: round, showMs: 500 + lit * (210 - round * 6), turns: [] };
     }
-    const level = Math.floor((round - 1) / ROUNDS_PER_LEVEL);
-    let size;
-    let lit;
-    if (level < ENDLESS_LEVELS.length) {
-      [size, lit] = ENDLESS_LEVELS[level];
-    } else {
-      size = 5; // 5x5 = 25 tiles is the cap
-      lit = Math.min(ENDLESS_LEVELS[ENDLESS_LEVELS.length - 1][1] + (level - ENDLESS_LEVELS.length + 1), ENDLESS_MAX_LIT);
+
+    const level = Math.floor((round - 1) / ROUNDS_PER_LEVEL); // 0-based
+
+    if (mode === "twist") {
+      const lit = Math.min(3 + Math.floor(level * 0.7), TWIST_MAX_LIT);
+      return {
+        size: sizeFor(lit, TWIST_MAX_SIZE),
+        lit,
+        level: level + 1,
+        showMs: Math.max(900, 1800 - level * 70) + lit * 120,
+        turns: pickTurns(level),
+      };
     }
-    const showMs = Math.max(1000, 1900 - level * 120) + lit * 150;
-    return { size, lit, level: level + 1, showMs };
+
+    // endless
+    const lit = Math.min(3 + level, ENDLESS_MAX_LIT);
+    return {
+      size: sizeFor(lit, ENDLESS_MAX_SIZE),
+      lit,
+      level: level + 1,
+      showMs: Math.max(800, 1800 - level * 80) + lit * 90,
+      turns: [],
+    };
   }
 
   function pickPattern(total, count) {
@@ -104,11 +146,39 @@
   }
 
   function updateHud() {
-    hud.round.textContent = state.mode === "endless" ? state.config.level : state.round;
-    hud.roundLabel.textContent = state.mode === "endless" ? "Level" : `Round of ${CLASSIC_ROUNDS.length}`;
+    const leveled = state.mode !== "classic";
+    hud.round.textContent = leveled ? state.config.level : state.round;
+    hud.roundLabel.textContent = leveled ? "Level" : `Round of ${CLASSIC_ROUNDS.length}`;
     hud.lives.textContent = state.lives;
     hud.score.textContent = state.score;
     hud.best.textContent = Math.max(state.best, state.score);
+  }
+
+  // ---------- Rotation (twist) ----------
+  function resetRotation() {
+    state.angle = 0;
+    boardWrap.classList.remove("is-turning");
+    boardWrap.style.transition = "none";
+    boardWrap.style.transform = "rotate(0deg)";
+    void boardWrap.offsetWidth; // flush so the reset is instant
+    boardWrap.style.transition = "";
+  }
+
+  function showTurnSign(angle) {
+    turnLabel.textContent = `${Math.abs(angle)}\u00b0`;
+    turnSign.classList.toggle("is-counter", angle < 0);
+    turnSign.classList.add("is-visible");
+  }
+
+  function hideTurnSign() {
+    turnSign.classList.remove("is-visible");
+  }
+
+  function rotateBoard(angle) {
+    state.angle += angle;
+    boardWrap.style.transform = `rotate(${state.angle}deg)`;
+    boardWrap.classList.add("is-turning");
+    later(() => boardWrap.classList.remove("is-turning"), TURN_MS);
   }
 
   // ---------- Game flow ----------
@@ -123,6 +193,7 @@
       pattern: new Set(),
       found: new Set(),
       config: null,
+      angle: 0,
     };
     show("game");
     startRound();
@@ -131,6 +202,7 @@
   function buildBoard(size) {
     board.innerHTML = "";
     board.style.setProperty("--cols", size);
+    board.style.setProperty("--gap", size >= 6 ? "4px" : size === 5 ? "8px" : "12px");
     for (let i = 0; i < size * size; i++) {
       const tile = document.createElement("button");
       tile.type = "button";
@@ -150,21 +222,48 @@
     state.config = config;
     state.pattern = pickPattern(config.size * config.size, config.lit);
     state.found = new Set();
+    const twist = state.mode === "twist";
 
     buildBoard(config.size);
+    resetRotation();
+    hideTurnSign();
     board.classList.add("is-locked");
     updateHud();
-    status.textContent = "Watch the tiles";
+    status.textContent = twist ? "Watch the tiles, then watch the grid" : "Watch the tiles";
 
+    // 1. Show the pattern
     later(() => {
       tiles().forEach((t, i) => t.classList.toggle("is-lit", state.pattern.has(i)));
     }, 700);
 
+    // 2. Hide it
+    const hideAt = 700 + config.showMs;
     later(() => {
       tiles().forEach((t) => t.classList.remove("is-lit"));
+      if (twist) status.textContent = "Hold on to the pattern. The grid is about to turn, so watch closely.";
+    }, hideAt);
+
+    // 3. Twist: rotate the whole grid, one or two turns
+    let t = hideAt;
+    if (twist) {
+      config.turns.forEach((angle) => {
+        t += 300;                                // short pause after the pattern hides
+        later(() => showTurnSign(angle), t);     // the sign shows direction and angle
+        t += TURN_LEAD_MS;
+        later(() => rotateBoard(angle), t);      // then the grid turns
+        t += TURN_MS;
+        later(hideTurnSign, t);
+      });
+      t += 200;
+    }
+
+    // 4. Recall
+    later(() => {
       board.classList.remove("is-locked");
-      status.textContent = `Tap the ${config.lit} tiles you saw`;
-    }, 700 + config.showMs);
+      status.textContent = twist
+        ? `Tap the ${config.lit} tiles where they are now`
+        : `Tap the ${config.lit} tiles you saw`;
+    }, t);
   }
 
   function onTileClick(event) {
@@ -199,7 +298,7 @@
     const previousLevel = state.config.level;
     state.round += 1;
     const nextLevel = getConfig(state.mode, state.round).level;
-    const levelUp = state.mode === "endless" && nextLevel > previousLevel;
+    const levelUp = state.mode !== "classic" && nextLevel > previousLevel;
     status.textContent = levelUp ? `Level up! Level ${nextLevel} is harder.` : "Nice! Next round";
     later(startRound, 1100);
   }
@@ -228,10 +327,10 @@
     const isNewBest = state.score > state.best;
     if (isNewBest) saveBest(state.mode, state.score);
 
-    $("end-title").textContent = won ? "You cleared all 10 rounds" : "Game over";
-    const reached = state.mode === "endless"
-      ? `You reached level ${state.config.level}.`
-      : `You reached round ${state.round} of ${CLASSIC_ROUNDS.length}.`;
+    $("end-title").textContent = won ? `You cleared all ${CLASSIC_ROUNDS.length} rounds` : "Game over";
+    const reached = state.mode === "classic"
+      ? `You reached round ${state.round} of ${CLASSIC_ROUNDS.length}.`
+      : `You reached level ${state.config.level}.`;
     $("end-text").textContent =
       `${reached} Score: ${state.score}.` + (isNewBest ? " New best score!" : ` Best: ${state.best}.`);
 
@@ -241,6 +340,7 @@
 
   function backToMenu() {
     clearTimers();
+    hideTurnSign();
     show("menu");
   }
 

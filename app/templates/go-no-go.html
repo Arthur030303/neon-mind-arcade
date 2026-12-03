@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Go / No-Go - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/go-no-go/go-no-go.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-attention">
+  <div class="container">
+    <h1>Go / No-Go</h1>
+    <p class="dim">Shapes flash one at a time. Tap fast on the go shape. Hold still on the no-go shape.</p>
+
+    <!-- Menu -->
+    <div id="menu">
+      <article class="game-card skill-attention intro-card">
+        <span class="badge">Attention</span>
+        <h3>How it works</h3>
+        <div class="rule-bar">
+          <span class="rule">Tap <i class="shape-icon s-circle"></i></span>
+          <span class="rule">Don't tap <i class="shape-icon s-square"></i></span>
+        </div>
+        <p>Tap the stage (or press Space) the moment you see the go shape. When the no-go shape appears, do nothing. A wrong tap costs a life.</p>
+        <p>Every level the shapes flash faster and the no-go shapes show up more often. Every 4 levels the rule flips, so check the rule bar.</p>
+        <button id="start" class="btn skill-attention">Start</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-attention"><div class="stat-value" id="hud-level">1</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-lives">3</div><div class="stat-label">Lives</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-combo">0</div><div class="stat-label">Combo</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <div id="rule-bar" class="rule-bar">
+        <span class="rule">Tap <i id="rule-go" class="shape-icon s-circle"></i></span>
+        <span class="rule">Don't tap <i id="rule-nogo" class="shape-icon s-square"></i></span>
+      </div>
+
+      <button id="stage" class="stage" type="button" aria-label="Tap area. Tap when the go shape appears.">
+        <span id="shape" class="shape circle" hidden aria-hidden="true"></span>
+      </button>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+
+      <button id="quit" class="btn btn-ghost skill-attention">Quit to menu</button>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-attention"><div class="stat-value" id="end-level">1</div><div class="stat-label">Level reached</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="end-accuracy">0%</div><div class="stat-label">Accuracy</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="end-rt">-</div><div class="stat-label">Avg reaction</div></div>
+      </div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-attention">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-attention">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-attention">
+      <h3>The science</h3>
+      <p>
+        Go / No-Go is a classic task for measuring response inhibition: the ability to stop an action
+        you have already started to prepare. Go shapes appear often, so tapping becomes a habit.
+        The rarer no-go shapes test your brakes.
+      </p>
+      <p>
+        The rule flip every 4 levels adds cognitive flexibility, because you must drop one rule and
+        follow another while the old habit still pulls at you. Faster flashes and more no-go shapes
+        keep the task at the edge of your ability.
+      </p>
+      <p>
+        Honest note: you will reliably get better at this task with practice. Whether that carries
+        over to everyday attention and self-control is still being studied.
+      </p>
+      <p class="cite">
+        The go / no-go idea goes back to Donders (1868). Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/go-no-go/go-no-go.js') }}"></script>
+{% endblock %}

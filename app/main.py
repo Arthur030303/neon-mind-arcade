@@ -26,3 +26,8 @@ def style_guide(request: Request):
 def memory_tiles(request: Request):
     """Render the Memory Tiles game."""
     return templates.TemplateResponse(request, "memory-tiles.html")
+
+@app.get("/games/go-no-go")
+def go_no_go(request: Request):
+    """Render the Go / No-Go game."""
+    return templates.TemplateResponse(request, "go-no-go.html")

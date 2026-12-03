@@ -15,16 +15,23 @@
     <div id="menu" class="grid-cards">
       <article class="game-card skill-memory">
         <span class="badge">Classic</span>
-        <h3>10 rounds</h3>
-        <p>The grid grows from 3x3 up to 5x5 (25 tiles). Clear all 10 rounds to win.</p>
+        <h3>15 rounds</h3>
+        <p>The grid grows from 3x3 up to 5x5 (25 tiles) and the patterns get denser. Clear all 15 rounds to win.</p>
         <button class="btn skill-memory" data-mode="classic">Play classic</button>
       </article>
 
       <article class="game-card skill-attention">
         <span class="badge">Endless</span>
         <h3>How far can you go?</h3>
-        <p>Every 3 rounds the pattern gets harder. Play until you run out of lives.</p>
+        <p>Every 3 rounds it gets harder: more tiles, bigger grids up to 7x7, shorter viewing time.</p>
         <button class="btn skill-attention" data-mode="endless">Play endless</button>
+      </article>
+
+      <article class="game-card skill-creativity">
+        <span class="badge">Twist</span>
+        <h3>Memorize, then turn</h3>
+        <p>After the tiles hide, the whole grid rotates. Watch it turn closely, then tap where the tiles went.</p>
+        <button class="btn skill-creativity" data-mode="twist">Play twist</button>
       </article>
     </div>
 
@@ -38,7 +45,20 @@
       </div>
 
       <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
-      <div id="board" class="tile-grid board"></div>
+      <div class="board-stage">
+        <div id="board-wrap" class="board-wrap">
+          <div id="board" class="tile-grid board"></div>
+        </div>
+
+        <!-- Twist: shows which way and how far the grid is about to turn -->
+        <div id="turn-sign" class="turn-sign" aria-hidden="true">
+          <svg class="turn-arrow" viewBox="0 0 100 100">
+            <path class="arc" d="M 16 86 Q 20 38 66 30"/>
+            <polygon class="head" points="64,8 98,28 62,50"/>
+          </svg>
+          <span id="turn-label" class="turn-label"></span>
+        </div>
+      </div>
 
       <button id="quit" class="btn btn-ghost skill-memory">Quit to menu</button>
     </div>
@@ -65,13 +85,19 @@
         both standard tools in cognitive psychology.
       </p>
       <p>
-        Honest note: practice reliably improves performance on this kind of task. How much it
+        Twist mode adds mental rotation, the ability to imagine an arrangement turning in space.
+        Response time on rotation tasks grows with the angle, which is why the turns get bigger
+        and more frequent as you level up.
+      </p>
+      <p>
+        Difficulty keeps rising because practice only helps while the task stays at the edge of your ability.
+        Honest note: practice reliably improves performance on these tasks. How much it
         transfers to everyday memory is still debated, so treat it as focused practice and a fun
         way to track your own progress.
       </p>
       <p class="cite">
         Della Sala, Gray, Baddeley, Allamano and Wilson (1999), Neuropsychologia. Corsi (1972).
-        Check the exact citations before publishing the repo.
+        Shepard and Metzler (1971), Science. Check the exact citations before publishing the repo.
       </p>
     </div>
   </div>
