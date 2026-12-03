@@ -23,6 +23,10 @@
         <a href="/">Games</a>
         <a href="/style-guide">Style guide</a>
       </nav>
+      <div class="audio-controls">
+        <button id="btn-sfx" class="audio-btn" type="button" aria-pressed="true">Sound: on</button>
+        <button id="btn-music" class="audio-btn" type="button" aria-pressed="false">Music: off</button>
+      </div>
     </div>
   </header>
 
@@ -30,6 +34,7 @@
     {% block content %}{% endblock %}
   </main>
 
+  <script src="{{ url_for('static', path='js/audio.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

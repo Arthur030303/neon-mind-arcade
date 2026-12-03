@@ -281,3 +281,25 @@ a.btn {
   justify-content: center;
   text-decoration: none;
 }
+
+/* ---------- Audio toggles in the header ---------- */
+.audio-controls { display: flex; gap: var(--space-2); }
+.audio-btn {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  color: var(--text-dim);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.audio-btn:hover { color: var(--text); }
+.audio-btn[aria-pressed="true"] {
+  color: var(--memory);
+  border-color: var(--memory);
+  box-shadow: var(--glow-soft) color-mix(in srgb, var(--memory) 45%, transparent);
+}
+.site-header .container { flex-wrap: wrap; padding-block: var(--space-2); }

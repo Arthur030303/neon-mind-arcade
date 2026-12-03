@@ -31,3 +31,8 @@ def memory_tiles(request: Request):
 def go_no_go(request: Request):
     """Render the Go / No-Go game."""
     return templates.TemplateResponse(request, "go-no-go.html")
+
+@app.get("/games/n-back")
+def n_back(request: Request):
+    """Render the N-Back game."""
+    return templates.TemplateResponse(request, "n-back.html")

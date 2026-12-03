@@ -14,6 +14,8 @@
 (() => {
   "use strict";
 
+  const sfx = (name, opts) => window.NeonAudio && window.NeonAudio.play(name, opts);
+
   const MAX_LIVES = 3;
   const TRIALS_PER_LEVEL = 10;
   const LEVELS_PER_RULE = 4;     // the rule flips every 4 levels
@@ -207,6 +209,7 @@
     updateRuleBar();
     updateHud();
     status.textContent = "Get ready";
+    sfx("start");
     later(nextTrial, 1200);
   }
 
@@ -240,7 +243,10 @@
     status.textContent = "";
 
     if (type === "stop") {
-      state.stopTimer = later(() => shape.classList.add("is-stop"), cfg.stopDelayMs);
+      state.stopTimer = later(() => {
+        shape.classList.add("is-stop");
+        sfx("alert");
+      }, cfg.stopDelayMs);
     }
     state.stimTimer = later(() => resolveTrial(null), cfg.showMs);
   }
@@ -254,6 +260,7 @@
       state.combo = 0;
       updateHud();
       status.textContent = "Too early. Wait for the shape.";
+      sfx("tick");
     }
   }
 
@@ -300,6 +307,11 @@
       status.textContent = trial.type === "stop" ? "Stopped in time!" : "Good hold";
     }
 
+    if (outcome === "error") sfx("wrong");
+    else if (outcome === "miss") sfx("miss");
+    else if (outcome === "withhold") sfx("hold");
+    else sfx("correct", { step: Math.min(state.combo, 12) });
+
     stage.dataset.feedback = outcome;
     updateHud();
     later(afterFeedback, FEEDBACK_MS);
@@ -329,6 +341,7 @@
     state.phase = "break";
     updateRuleBar();
     updateHud();
+    sfx("levelup");
 
     const messages = [];
     if (isFlipped(state.level) !== wasFlipped) {
@@ -359,6 +372,7 @@
     const avgRt = s.rts.length ? Math.round(s.rts.reduce((a, b) => a + b, 0) / s.rts.length) : null;
 
     $("end-title").textContent = "Game over";
+    sfx("gameover");
     const stopText = s.stopTrials ? ` You stopped ${s.stopSuccess} of ${s.stopTrials} stop signals.` : "";
     $("end-text").textContent =
       `You made ${s.commissions} wrong ${s.commissions === 1 ? "tap" : "taps"} on no-go or stop shapes.` +

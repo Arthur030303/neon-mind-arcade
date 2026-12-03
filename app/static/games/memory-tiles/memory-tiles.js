@@ -8,6 +8,8 @@
 (() => {
   "use strict";
 
+  const sfx = (name, opts) => window.NeonAudio && window.NeonAudio.play(name, opts);
+
   const MAX_LIVES = 3;
   const ROUNDS_PER_LEVEL = 3; // endless and twist: difficulty step
   const TURN_MS = 1000;       // must match the CSS transition on .board-wrap
@@ -168,6 +170,7 @@
     turnLabel.textContent = `${Math.abs(angle)}\u00b0`;
     turnSign.classList.toggle("is-counter", angle < 0);
     turnSign.classList.add("is-visible");
+    sfx("tick");
   }
 
   function hideTurnSign() {
@@ -176,6 +179,7 @@
 
   function rotateBoard(angle) {
     state.angle += angle;
+    sfx("whoosh");
     boardWrap.style.transform = `rotate(${state.angle}deg)`;
     boardWrap.classList.add("is-turning");
     later(() => boardWrap.classList.remove("is-turning"), TURN_MS);
@@ -196,6 +200,7 @@
       angle: 0,
     };
     show("game");
+    sfx("start");
     startRound();
   }
 
@@ -234,6 +239,7 @@
     // 1. Show the pattern
     later(() => {
       tiles().forEach((t, i) => t.classList.toggle("is-lit", state.pattern.has(i)));
+      sfx("flash");
     }, 700);
 
     // 2. Hide it
@@ -276,9 +282,11 @@
     if (state.pattern.has(index)) {
       state.found.add(index);
       tile.classList.add("is-correct");
+      if (state.found.size < state.pattern.size) sfx("correct", { step: state.found.size });
       if (state.found.size === state.pattern.size) roundWon();
     } else {
       tile.classList.add("is-wrong");
+      sfx("wrong");
       roundLost();
     }
   }
@@ -291,6 +299,7 @@
     const finishedClassic = state.mode === "classic" && state.round === CLASSIC_ROUNDS.length;
     if (finishedClassic) {
       status.textContent = "Perfect memory!";
+      sfx("levelup");
       later(() => endGame(true), 1000);
       return;
     }
@@ -300,6 +309,7 @@
     const nextLevel = getConfig(state.mode, state.round).level;
     const levelUp = state.mode !== "classic" && nextLevel > previousLevel;
     status.textContent = levelUp ? `Level up! Level ${nextLevel} is harder.` : "Nice! Next round";
+    sfx(levelUp ? "levelup" : "win");
     later(startRound, 1100);
   }
 
@@ -315,6 +325,7 @@
 
     if (state.lives <= 0) {
       status.textContent = "Out of lives";
+      sfx("gameover");
       later(() => endGame(false), 1600);
     } else {
       status.textContent = `Not quite. ${state.lives} ${state.lives === 1 ? "life" : "lives"} left. Same round, new pattern.`;

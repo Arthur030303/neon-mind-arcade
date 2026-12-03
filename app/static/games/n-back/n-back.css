@@ -1,0 +1,56 @@
+/* N-Back: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.nback-progress { max-width: 26rem; margin: 0 auto var(--space-4); }
+
+.status {
+  font-size: var(--text-lg);
+  min-height: 3em;
+  text-align: center;
+  margin-inline: auto;
+}
+.detail { min-height: 1.6em; text-align: center; margin-inline: auto; }
+
+/* The frame flashes green, amber or red to show how the last step went */
+.board-frame {
+  width: min(100%, 22rem);
+  margin: 0 auto var(--space-5);
+  padding: var(--space-3);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+.board-frame[data-feedback="hit"]   { border-color: var(--success);    box-shadow: var(--glow-strong) var(--success); }
+.board-frame[data-feedback="miss"]  { border-color: var(--creativity); box-shadow: var(--glow-soft) var(--creativity); }
+.board-frame[data-feedback="error"] { border-color: var(--danger);     box-shadow: var(--glow-strong) var(--danger); }
+
+.nback-board { width: 100%; gap: var(--space-3); }
+.nback-board .tile { pointer-events: none; min-width: 0; min-height: 0; }
+
+/* The big Match button */
+.btn-match {
+  display: block;
+  width: min(100%, 22rem);
+  min-height: 64px;
+  margin: 0 auto var(--space-5);
+  font-size: var(--display-md);
+}
+.btn-match .key-hint { font-family: var(--font-body); font-size: var(--text-xs); opacity: 0.7; }
+.btn-match.is-pressed { transform: translateY(3px); filter: brightness(1.25); }
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5rem; flex: 1; }
+}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}N-Back - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/n-back/n-back.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-memory">
+  <div class="container">
+    <h1>N-Back</h1>
+    <p class="dim">One tile lights up at a time. Press Match when it is the same tile as the one N steps ago.</p>
+
+    <!-- Menu -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-memory">
+        <span class="badge">Warm-up</span>
+        <h3>Start at 1-back</h3>
+        <p>Is this the same tile as the one just before? A gentle way in.</p>
+        <button class="btn skill-memory" data-start="1">Play warm-up</button>
+      </article>
+
+      <article class="game-card skill-learning">
+        <span class="badge">Standard</span>
+        <h3>Start at 2-back</h3>
+        <p>Match against the tile from two steps ago. The classic working-memory setting.</p>
+        <button class="btn skill-learning" data-start="2">Play standard</button>
+      </article>
+
+      <article class="game-card skill-attention">
+        <span class="badge">Hard</span>
+        <h3>Start at 3-back</h3>
+        <p>Three steps back, with tricky near-miss tiles. For players who want a challenge right away.</p>
+        <button class="btn skill-attention" data-start="3">Play hard</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="hud-n">2-back</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-strikes">0/3</div><div class="stat-label">Strikes</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-combo">0</div><div class="stat-label">Combo</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <div class="progress skill-memory nback-progress" id="progress" role="progressbar" aria-label="Block progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+      <p id="detail" class="dim detail"></p>
+
+      <div id="frame" class="board-frame">
+        <div id="board" class="tile-grid nback-board" style="--cols: 3;"></div>
+      </div>
+
+      <button id="match" class="btn btn-match skill-memory" type="button">Match <span class="key-hint">(Space)</span></button>
+
+      <div><button id="quit" class="btn btn-ghost skill-memory">Quit to menu</button></div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="end-n">2</div><div class="stat-label">Highest N-back</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="end-accuracy">0%</div><div class="stat-label">Accuracy</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="end-blocks">0</div><div class="stat-label">Blocks played</div></div>
+      </div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-memory">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-memory">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-memory">
+      <h3>The science</h3>
+      <p>
+        The n-back task is one of the most widely used measures of working memory. To answer correctly you
+        must hold a moving window of recent items in mind, update it every step, and compare the newest item
+        against the one N steps back. That is why it is demanding, and why it gets harder smoothly as N grows.
+      </p>
+      <p>
+        Each block is 20 scored steps. Reach 85% accuracy and N goes up. Fall under 60% and you take a strike
+        and drop a level. This keeps the task at the edge of your ability. From 2-back on, some non-matching
+        tiles are near-misses (one step off), a standard way to stop players from guessing.
+      </p>
+      <p>
+        Honest note: players reliably get better at n-back with practice. Early studies suggested it might also
+        raise general fluid intelligence, but later large reviews found little to no transfer beyond similar
+        memory tasks. Treat it as focused working-memory practice, not a guaranteed IQ booster.
+      </p>
+      <p class="cite">
+        Kirchner (1958). Jaeggi, Buschkuehl, Jonides and Perrig (2008), PNAS. Soveri, Antfolk, Karlsson,
+        Salo and Laine (2017), Psychonomic Bulletin and Review. Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/n-back/n-back.js') }}"></script>
+{% endblock %}
