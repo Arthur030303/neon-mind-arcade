@@ -21,7 +21,7 @@
           <span class="rule">Don't tap <i class="shape-icon s-square"></i></span>
         </div>
         <p>Tap the stage (or press Space) the moment you see the go shape. When the no-go shape appears, do nothing. A wrong tap costs a life.</p>
-        <p>Every level the shapes flash faster and the no-go shapes show up more often. Every 4 levels the rule flips, so check the rule bar.</p>
+        <p>Every level the shapes flash faster, and new twists unlock as you climb: stop signals, extra shapes, random positions and decoys. Every 4 levels the rule flips, so keep an eye on the rule bar.</p>
         <button id="start" class="btn skill-attention">Start</button>
       </article>
     </div>
@@ -37,11 +37,12 @@
       </div>
 
       <div id="rule-bar" class="rule-bar">
-        <span class="rule">Tap <i id="rule-go" class="shape-icon s-circle"></i></span>
-        <span class="rule">Don't tap <i id="rule-nogo" class="shape-icon s-square"></i></span>
+        <span class="rule">Tap <span id="rule-go" class="rule-icons"></span></span>
+        <span class="rule">Don't tap <span id="rule-nogo" class="rule-icons"></span></span>
       </div>
 
       <button id="stage" class="stage" type="button" aria-label="Tap area. Tap when the go shape appears.">
+        <span id="decoys" class="decoys" aria-hidden="true"></span>
         <span id="shape" class="shape circle" hidden aria-hidden="true"></span>
       </button>
 
@@ -78,16 +79,18 @@
         The rarer no-go shapes test your brakes.
       </p>
       <p>
-        The rule flip every 4 levels adds cognitive flexibility, because you must drop one rule and
-        follow another while the old habit still pulls at you. Faster flashes and more no-go shapes
-        keep the task at the edge of your ability.
+        The harder you want to test inhibition, the rarer the no-go shapes should be: a stronger tapping
+        habit is harder to stop. The stop signal (a go shape that turns red with an X after it appears)
+        is the hardest form, because you must cancel a tap you have already started. The rule flip adds
+        cognitive flexibility, and the extra shapes, random positions and decoys add selective attention.
       </p>
       <p>
         Honest note: you will reliably get better at this task with practice. Whether that carries
         over to everyday attention and self-control is still being studied.
       </p>
       <p class="cite">
-        The go / no-go idea goes back to Donders (1868). Check the exact citations before publishing the repo.
+        The go / no-go idea goes back to Donders (1868). The stop-signal idea comes from Logan and Cowan (1984),
+        Psychological Review. Check the exact citations before publishing the repo.
       </p>
     </div>
   </div>
