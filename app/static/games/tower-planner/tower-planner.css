@@ -1,0 +1,136 @@
+/* Tower Planner: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.status {
+  font-size: var(--text-lg);
+  min-height: 3em;
+  max-width: 48rem;
+}
+
+.arena {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-7);
+  margin-bottom: var(--space-4);
+}
+.board-label {
+  font-size: var(--display-sm);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* Pegs: the height of each peg shows how many balls it can hold */
+.pegs {
+  --slot: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.pegs.compact {
+  --slot: 24px;
+  gap: var(--space-3);
+}
+
+.peg {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;   /* first child sits at the bottom */
+  align-items: center;
+  width: calc(var(--slot) + 30px);
+  height: calc(var(--cap) * var(--slot) + 14px);
+  padding: 0 0 6px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 6px solid var(--night-600);
+  border-radius: 0;
+}
+button.peg { cursor: pointer; }
+button.peg:hover { border-bottom-color: var(--problem); }
+button.peg:focus-visible { outline: 3px solid var(--problem); outline-offset: 6px; }
+.peg.is-selected { border-bottom-color: var(--problem); box-shadow: 0 8px 14px -10px var(--problem); }
+
+/* The rod behind the balls */
+.rod {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  height: 100%;
+  margin-left: -4px;
+  background: var(--night-700);
+  border-radius: 4px 4px 0 0;
+}
+
+/* Peg number under each peg (matches the 1, 2, 3 keys) */
+button.peg::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -34px;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  color: var(--text-faint);
+}
+
+/* Balls: color AND letter, so the puzzle works for colorblind players */
+.ball {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--slot) - 6px);
+  height: calc(var(--slot) - 6px);
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: calc(var(--slot) * 0.36);
+  color: var(--night-900);
+  border-radius: 50%;
+  transition: transform var(--fast) var(--ease);
+}
+.b0 { background: var(--memory);     box-shadow: var(--glow-soft) var(--memory); }
+.b1 { background: var(--attention);  box-shadow: var(--glow-soft) var(--attention); }
+.b2 { background: var(--creativity); box-shadow: var(--glow-soft) var(--creativity); }
+.b3 { background: var(--problem);    box-shadow: var(--glow-soft) var(--problem); }
+.b4 { background: var(--learning);   box-shadow: var(--glow-soft) var(--learning); }
+
+/* The ball you picked up is lifted */
+.peg.is-selected .ball:last-child { transform: translateY(-14px); }
+
+.pegs.compact .ball { margin-top: 3px; }
+.pegs.compact .peg { border-bottom-width: 4px; padding-bottom: 3px; }
+
+.moves-info {
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  text-align: center;
+}
+.moves-info.is-warning { color: var(--creativity); }
+.moves-info.is-danger { color: var(--danger); }
+.hint { text-align: center; margin-inline: auto; font-size: var(--text-sm); }
+
+.actions, .end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+.end-actions { justify-content: flex-start; }
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5rem; flex: 1; }
+  .pegs { --slot: 40px; gap: var(--space-2); }
+  .arena { gap: var(--space-5); }
+}

@@ -20,6 +20,12 @@ BOARDS = {
         "max_score": {"standard": 1_000_000},
         "max_level": {"standard": 1000},
     },
+    "tower-planner": {
+        "label": "Tower Planner",
+        "modes": {"classic": "Classic", "endless": "Endless"},
+        "max_score": {"classic": 4500, "endless": 500_000},
+        "max_level": {"classic": 12, "endless": 500},
+    },
     "n-back": {
         "label": "N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},

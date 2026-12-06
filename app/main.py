@@ -54,6 +54,12 @@ def go_no_go(request: Request):
     return templates.TemplateResponse(request, "go-no-go.html")
 
 
+@app.get("/games/tower-planner")
+def tower_planner(request: Request):
+    """Render the Tower Planner game."""
+    return templates.TemplateResponse(request, "tower-planner.html")
+
+
 @app.get("/games/n-back")
 def n_back(request: Request):
     """Render the N-Back game."""

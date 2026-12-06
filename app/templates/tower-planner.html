@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Tower Planner - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/tower-planner/tower-planner.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-problem">
+  <div class="container">
+    <h1>Tower Planner</h1>
+    <p class="dim">Rearrange the balls to match the target in as few moves as you can. Think first, then move.</p>
+
+    <!-- Menu -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-problem">
+        <span class="badge">Classic</span>
+        <h3>12 puzzles</h3>
+        <p>Start with 3 balls and work up to 5. Solve all 12 puzzles before you run out of lives.</p>
+        <button class="btn skill-problem" data-mode="classic">Play classic</button>
+      </article>
+
+      <article class="game-card skill-attention">
+        <span class="badge">Endless</span>
+        <h3>How far can you plan?</h3>
+        <p>Every 3 puzzles the plans get longer, more balls join, and your spare moves shrink to zero.</p>
+        <button class="btn skill-attention" data-mode="endless">Play endless</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-problem"><div class="stat-value" id="hud-puzzle">1</div><div class="stat-label" id="hud-puzzle-label">Puzzle</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-lives">3</div><div class="stat-label">Lives</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-streak">0</div><div class="stat-label">Perfect streak</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+
+      <div class="arena">
+        <div class="target-wrap">
+          <h3 class="board-label">Target</h3>
+          <div id="target" class="pegs compact" role="img" aria-label="Target arrangement"></div>
+        </div>
+        <div class="play-wrap">
+          <h3 class="board-label">Your board</h3>
+          <div id="board" class="pegs"></div>
+        </div>
+      </div>
+
+      <p id="moves-info" class="moves-info"></p>
+      <p class="dim hint">Click a peg to pick up its top ball, then click where it should go. Keys 1, 2 and 3 work too.</p>
+
+      <div class="actions">
+        <button id="continue" class="btn skill-problem" hidden>Next puzzle</button>
+        <button id="skip" class="btn btn-ghost skill-attention">Give up (lose a life)</button>
+        <button id="quit" class="btn btn-ghost skill-problem">Quit to menu</button>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-problem"><div class="stat-value" id="end-solved">0</div><div class="stat-label">Puzzles solved</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="end-perfect">0</div><div class="stat-label">Perfect solves</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="end-level">1</div><div class="stat-label" id="end-level-label">Level reached</div></div>
+      </div>
+      <div id="score-panel" class="score-panel"></div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-problem">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-problem">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-problem">
+      <h3>The science</h3>
+      <p>
+        Tower Planner is based on the Tower of London, a classic neuropsychology task for measuring planning:
+        working out a sequence of moves in your head before you make the first one. It engages executive
+        functions such as working memory, inhibiting impulsive moves, and flexibly changing a plan.
+      </p>
+      <p>
+        The rules push you to plan instead of fumbling: your moves are counted, you only get a few spare
+        moves above the minimum (the par), and those spare moves shrink as you level up. A perfect solve
+        uses exactly the minimum, and consecutive perfect solves build a score multiplier.
+      </p>
+      <p>
+        Honest note: you will get better at these puzzles with practice. How much planning practice carries over
+        to everyday problem solving is still an open question, so treat it as a fun workout for planning ahead.
+      </p>
+      <p class="cite">
+        Shallice (1982), Philosophical Transactions of the Royal Society B. Check the exact citation before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/tower-planner/tower-logic.js') }}"></script>
+<script src="{{ url_for('static', path='games/tower-planner/tower-planner.js') }}"></script>
+{% endblock %}
