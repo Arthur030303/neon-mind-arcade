@@ -298,6 +298,15 @@
     $("end-accuracy").textContent = `${accuracy}%`;
     $("end-blocks").textContent = state.blocks;
     show("end");
+
+    if (window.NeonScores) {
+      window.NeonScores.panel($("score-panel"), {
+        game: "n-back",
+        mode: { 1: "warmup", 2: "standard", 3: "hard" }[state.startN] || "standard",
+        score: state.score,
+        level: state.maxN,
+      });
+    }
   }
 
   function backToMenu() {

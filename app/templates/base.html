@@ -21,6 +21,7 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="/">Games</a>
+        <a href="/leaderboard">Leaderboard</a>
         <a href="/style-guide">Style guide</a>
       </nav>
       <div class="audio-controls">
@@ -35,6 +36,7 @@
   </main>
 
   <script src="{{ url_for('static', path='js/audio.js') }}"></script>
+  <script src="{{ url_for('static', path='js/scores.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

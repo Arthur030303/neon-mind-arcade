@@ -383,6 +383,15 @@
     $("end-accuracy").textContent = `${accuracy}%`;
     $("end-rt").textContent = avgRt === null ? "-" : `${avgRt} ms`;
     show("end");
+
+    if (window.NeonScores) {
+      window.NeonScores.panel($("score-panel"), {
+        game: "go-no-go",
+        mode: "standard",
+        score: state.score,
+        level: state.level + 1,
+      });
+    }
   }
 
   function backToMenu() {

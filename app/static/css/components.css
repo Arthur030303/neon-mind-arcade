@@ -303,3 +303,29 @@ a.btn {
   box-shadow: var(--glow-soft) color-mix(in srgb, var(--memory) 45%, transparent);
 }
 .site-header .container { flex-wrap: wrap; padding-block: var(--space-2); }
+
+/* ---------- Form field and score panel (leaderboard) ---------- */
+.field {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text);
+  background: var(--night-700);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-md);
+}
+.field:focus-visible { border-color: var(--memory); }
+
+.score-panel {
+  max-width: 34rem;
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--night-800);
+  border: var(--border) dashed var(--night-600);
+  border-radius: var(--radius-md);
+}
+.score-panel:empty { display: none; }
+.score-panel p { margin-bottom: var(--space-3); }
+.score-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.score-error { color: var(--danger); font-size: var(--text-sm); margin: var(--space-2) 0 0; }

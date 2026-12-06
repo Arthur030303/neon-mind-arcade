@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/leaderboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Leaderboard</h1>
+    <p class="dim">Each player's best run on every game and mode. Names are not protected yet, so treat it as friendly competition.</p>
+
+    <div class="player-box">
+      <label for="player-name" class="dim">Playing as</label>
+      <input id="player-name" class="field" type="text" maxlength="16" placeholder="Your name">
+      <button id="save-name" class="btn btn-ghost skill-memory" type="button">Save name</button>
+      <span id="name-msg" class="dim" role="status"></span>
+    </div>
+
+    <div id="game-tabs" class="tabs" role="group" aria-label="Game"></div>
+    <div id="mode-tabs" class="tabs" role="group" aria-label="Mode"></div>
+
+    <h2 id="board-title" class="board-title">Loading...</h2>
+    <div class="table-wrap">
+      <table class="board-table">
+        <thead>
+          <tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score</th><th scope="col">Level</th><th scope="col">Date</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="dim" hidden>No scores yet. Be the first!</p>
+    <p id="error" class="score-error" role="alert" hidden></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/leaderboard.js') }}"></script>
+{% endblock %}

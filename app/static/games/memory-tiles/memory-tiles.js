@@ -347,6 +347,15 @@
 
     state.best = Math.max(state.best, state.score);
     show("end");
+
+    if (window.NeonScores) {
+      window.NeonScores.panel($("score-panel"), {
+        game: "memory-tiles",
+        mode: state.mode,
+        score: state.score,
+        level: state.mode === "classic" ? state.round : state.config.level,
+      });
+    }
   }
 
   function backToMenu() {

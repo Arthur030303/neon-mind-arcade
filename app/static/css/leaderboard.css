@@ -1,0 +1,68 @@
+/* Leaderboard page */
+
+.player-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.tab {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-dim);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-pressed="true"] {
+  color: var(--night-900);
+  background: var(--memory);
+  border-color: var(--memory);
+  box-shadow: var(--glow-soft) var(--memory);
+}
+
+.board-title { margin-top: var(--space-6); }
+
+.table-wrap { overflow-x: auto; }
+.board-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-md);
+}
+.board-table th {
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  font-weight: 400;
+  text-align: left;
+  color: var(--text-dim);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border) solid var(--night-600);
+}
+.board-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--night-700);
+}
+.board-table tr:last-child td { border-bottom: 0; }
+.board-table .num { font-variant-numeric: tabular-nums; }
+
+.rank { font-family: var(--font-display); font-size: var(--display-sm); }
+.rank-1 { color: var(--creativity); text-shadow: 0 0 10px var(--creativity); }
+.rank-2 { color: var(--memory); }
+.rank-3 { color: var(--attention); }
+
+.board-table tr.is-you td { background: color-mix(in srgb, var(--memory) 14%, transparent); }

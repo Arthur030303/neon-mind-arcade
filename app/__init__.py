@@ -1,0 +1,1 @@
+"""Neon Mind Arcade web app package."""
