@@ -60,6 +60,12 @@ def tower_planner(request: Request):
     return templates.TemplateResponse(request, "tower-planner.html")
 
 
+@app.get("/games/spaced-recall")
+def spaced_recall(request: Request):
+    """Render the Spaced Recall game."""
+    return templates.TemplateResponse(request, "spaced-recall.html")
+
+
 @app.get("/games/n-back")
 def n_back(request: Request):
     """Render the N-Back game."""

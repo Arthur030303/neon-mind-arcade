@@ -26,6 +26,12 @@ BOARDS = {
         "max_score": {"classic": 4500, "endless": 500_000},
         "max_level": {"classic": 12, "endless": 500},
     },
+    "spaced-recall": {
+        "label": "Spaced Recall",
+        "modes": {"capitals": "World capitals", "elements": "Chemical elements", "spanish": "Spanish words"},
+        "max_score": {"capitals": 15_000, "elements": 15_000, "spanish": 15_000},
+        "max_level": {"capitals": 10, "elements": 10, "spanish": 10},
+    },
     "n-back": {
         "label": "N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},

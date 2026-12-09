@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Spaced Recall - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/spaced-recall/spaced-recall.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-learning">
+  <div class="container">
+    <h1>Spaced Recall</h1>
+    <p class="dim">Learn a deck of facts. Each fact comes back after a growing gap, and you have to pull it from memory.</p>
+
+    <!-- Menu: pick a deck -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-learning">
+        <span class="badge">Geography</span>
+        <h3>World capitals</h3>
+        <p>30 countries and their capital cities.</p>
+        <button class="btn skill-learning" data-deck="capitals">Play capitals</button>
+      </article>
+
+      <article class="game-card skill-memory">
+        <span class="badge">Science</span>
+        <h3>Chemical elements</h3>
+        <p>30 symbols and the elements they stand for.</p>
+        <button class="btn skill-memory" data-deck="elements">Play elements</button>
+      </article>
+
+      <article class="game-card skill-creativity">
+        <span class="badge">Language</span>
+        <h3>Spanish words</h3>
+        <p>30 everyday Spanish words and what they mean.</p>
+        <button class="btn skill-creativity" data-deck="spanish">Play Spanish</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-learning"><div class="stat-value" id="hud-level">1</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-lives">3</div><div class="stat-label">Lives</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-streak">0</div><div class="stat-label">Streak</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-learned">0/30</div><div class="stat-label">Learned</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+
+      <!-- Study card -->
+      <div id="study" class="card" hidden>
+        <p id="study-tag" class="card-tag"></p>
+        <p id="study-question" class="card-question"></p>
+        <p id="study-answer" class="card-answer"></p>
+        <button id="study-next" class="btn skill-learning" type="button">Got it</button>
+      </div>
+
+      <!-- Quiz card -->
+      <div id="quiz" class="card" hidden>
+        <div class="timer" aria-hidden="true"><span id="timer-bar"></span></div>
+        <div class="card-top">
+          <span id="quiz-tag" class="card-tag"></span>
+          <span id="pips" class="pips" aria-hidden="true"></span>
+        </div>
+        <p id="quiz-question" class="card-question"></p>
+        <div id="choices" class="choices"></div>
+        <div id="typed" class="typed" hidden>
+          <input id="answer" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type your answer" placeholder="Type the answer">
+          <button id="submit" class="btn skill-learning" type="button">Check</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="assertive"></p>
+      </div>
+
+      <div class="actions">
+        <button id="quit" class="btn btn-ghost skill-learning">Quit to menu</button>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="end-learned">0</div><div class="stat-label">Items learned</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="end-accuracy">0%</div><div class="stat-label">Accuracy</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="end-level">1</div><div class="stat-label">Level reached</div></div>
+      </div>
+      <div id="score-panel" class="score-panel"></div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-learning">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-learning">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-learning">
+      <h3>The science</h3>
+      <p>
+        Two of the best-supported findings in learning research drive this game. Retrieval practice: trying to
+        recall an answer from memory strengthens it far more than re-reading it. The spacing effect: memories
+        last longer when practice is spread out, with growing gaps, instead of crammed together.
+      </p>
+      <p>
+        Every fact starts in box 1 and moves up a box each time you recall it correctly, with longer gaps each time.
+        Early boxes use multiple choice. From box 3 you must type the answer, which is true recall. A miss sends the fact
+        back a box. After each level, the facts you already learned come back for a surprise review.
+      </p>
+      <p>
+        Honest note: the gaps here are minutes, not days. The strongest benefits come from reviewing across days, so a
+        daily review mode is a good future addition. Learning the facts is real; whether it makes you a better learner in general is not proven.
+      </p>
+      <p class="cite">
+        Ebbinghaus (1885). Roediger and Karpicke (2006), Psychological Science. Cepeda, Pashler, Vul, Wixted and Rohrer (2006),
+        Psychological Bulletin. Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/spaced-recall/decks.js') }}"></script>
+<script src="{{ url_for('static', path='games/spaced-recall/spaced-recall.js') }}"></script>
+{% endblock %}

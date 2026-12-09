@@ -1,0 +1,140 @@
+/* Spaced Recall: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.status {
+  font-size: var(--text-lg);
+  min-height: 3em;
+  max-width: 48rem;
+}
+
+/* Cards */
+.card {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-5);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-top: 4px solid var(--learning);
+  border-radius: var(--radius-lg);
+}
+.card[data-feedback="correct"] { border-color: var(--success); box-shadow: var(--glow-strong) var(--success); }
+.card[data-feedback="wrong"]   { border-color: var(--danger);  box-shadow: var(--glow-strong) var(--danger); }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.card-tag {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--learning);
+  border: var(--border) solid var(--learning);
+  border-radius: 999px;
+  padding: 2px var(--space-3);
+}
+.card-tag.is-review { color: var(--creativity); border-color: var(--creativity); }
+
+.card-question {
+  font-family: var(--font-display);
+  font-size: var(--display-md);
+  line-height: 1.7;
+  margin: 0 0 var(--space-5);
+}
+.card-answer {
+  font-family: var(--font-display);
+  font-size: var(--display-lg);
+  color: var(--memory);
+  text-shadow: 0 0 12px var(--memory);
+  margin: 0 0 var(--space-5);
+}
+
+/* Box pips: how far along this fact is (4 correct recalls = learned) */
+.pips { display: inline-flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+.pip {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--night-700);
+  border: 2px solid var(--night-600);
+}
+.pip.is-filled { background: var(--learning); border-color: var(--learning); box-shadow: var(--glow-soft) var(--learning); }
+
+/* Timer */
+.timer {
+  height: 8px;
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  background: var(--night-700);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--learning);
+  box-shadow: var(--glow-soft) var(--learning);
+}
+
+/* Multiple choice */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+.choice {
+  position: relative;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  color: var(--text);
+  text-align: left;
+  background: var(--night-700);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.choice::before {
+  content: attr(data-key);
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: var(--display-sm);
+  color: var(--text-faint);
+}
+.choice:hover:not(:disabled) { border-color: var(--learning); }
+.choice:disabled { cursor: default; }
+.choice.is-correct { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--night-700)); }
+.choice.is-wrong   { border-color: var(--danger);  background: color-mix(in srgb, var(--danger) 18%, var(--night-700)); }
+
+/* Typed answer */
+.typed { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.typed .field { flex: 1 1 14rem; }
+
+.feedback {
+  min-height: 2.4em;
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-md);
+}
+.feedback.is-correct { color: var(--success); }
+.feedback.is-wrong { color: var(--danger); }
+
+.actions, .end-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+@media (max-width: 34rem) {
+  .choices { grid-template-columns: 1fr; }
+  .hud .stat { min-width: 5rem; flex: 1; }
+}
