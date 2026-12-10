@@ -32,6 +32,12 @@ BOARDS = {
         "max_score": {"capitals": 15_000, "elements": 15_000, "spanish": 15_000},
         "max_level": {"capitals": 10, "elements": 10, "spanish": 10},
     },
+    "alt-uses": {
+        "label": "Alt Uses",
+        "modes": {"quick": "Quick (3 objects)", "classic": "Classic (5 objects)"},
+        "max_score": {"quick": 3000, "classic": 5000},
+        "max_level": {"quick": 200, "classic": 200},
+    },
     "n-back": {
         "label": "N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},

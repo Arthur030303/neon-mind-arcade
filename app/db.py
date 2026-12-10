@@ -36,6 +36,16 @@ def init_db(path=None):
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_scores_board ON scores (game, mode, score DESC)"
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS ideas (
+                subject TEXT    NOT NULL,
+                idea    TEXT    NOT NULL,
+                count   INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (subject, idea)
+            )
+            """
+        )
 
 
 def add_score(game, mode, player, score, level, path=None):
@@ -91,3 +101,29 @@ def standing(game, mode, player, path=None):
             (game, mode, best or 0),
         ).fetchone()[0]
     return {"best": best or 0, "rank": better + 1, "total": total or 0, "top": top or 0}
+
+
+def idea_counts(subject, ideas, path=None):
+    """How many times each normalized idea has been written for an object. Missing ideas count as 0."""
+    ideas = list(ideas)
+    if not ideas:
+        return {}
+    marks = ",".join("?" for _ in ideas)
+    with connect(path) as conn:
+        rows = conn.execute(
+            f"SELECT idea, count FROM ideas WHERE subject = ? AND idea IN ({marks})",
+            [subject, *ideas],
+        ).fetchall()
+    return {row["idea"]: row["count"] for row in rows}
+
+
+def record_ideas(subject, ideas, path=None):
+    """Add one to the count of each normalized idea (call once per idea per player round)."""
+    with connect(path) as conn:
+        conn.executemany(
+            """
+            INSERT INTO ideas (subject, idea, count) VALUES (?, ?, 1)
+            ON CONFLICT (subject, idea) DO UPDATE SET count = count + 1
+            """,
+            [(subject, idea) for idea in ideas],
+        )

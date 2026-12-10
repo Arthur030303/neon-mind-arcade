@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Alt Uses - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/alt-uses/alt-uses.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-creativity">
+  <div class="container">
+    <h1>Alt Uses</h1>
+    <p class="dim">You get an everyday object and a countdown. Invent as many different uses for it as you can. Fresh ideas score the most.</p>
+
+    <!-- Menu -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-creativity">
+        <span class="badge">Quick</span>
+        <h3>3 objects, 45 seconds each</h3>
+        <p>A fast creative sprint. Good for a warm-up.</p>
+        <button class="btn skill-creativity" data-mode="quick">Play quick</button>
+      </article>
+
+      <article class="game-card skill-attention">
+        <span class="badge">Classic</span>
+        <h3>5 objects, 60 seconds each</h3>
+        <p>The full test. More time per object means room for stranger ideas.</p>
+        <button class="btn skill-attention" data-mode="classic">Play classic</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-round">1/3</div><div class="stat-label">Object</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-time">45</div><div class="stat-label">Seconds</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-ideas">0</div><div class="stat-label">Ideas</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <!-- Play -->
+      <div id="play" class="card">
+        <div class="timer" aria-hidden="true"><span id="timer-bar"></span></div>
+        <p class="card-tag">What else could you use this for?</p>
+        <h2 id="object" class="object">brick</h2>
+        <div class="idea-row">
+          <input id="idea" class="field" type="text" maxlength="60" autocomplete="off" spellcheck="true" aria-label="Type a use for the object" placeholder="Type a use, then press Enter">
+          <button id="add" class="btn skill-creativity" type="button">Add</button>
+        </div>
+        <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        <ul id="idea-list" class="idea-list" aria-label="Your ideas"></ul>
+      </div>
+
+      <!-- Round results -->
+      <div id="results" class="card" hidden>
+        <h3 id="results-title" class="results-title">Round results</h3>
+        <ul id="results-list" class="results-list"></ul>
+        <p id="results-sum" class="results-sum"></p>
+        <p id="results-note" class="dim"></p>
+        <button id="next" class="btn skill-creativity" type="button">Next object</button>
+      </div>
+
+      <div class="actions">
+        <button id="quit" class="btn btn-ghost skill-creativity">Quit to menu</button>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Great ideas</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-problem"><div class="stat-value" id="end-ideas">0</div><div class="stat-label">Ideas</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-unique">0</div><div class="stat-label">Unique ideas</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="end-cats">0</div><div class="stat-label">Idea types</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+      </div>
+      <div id="score-panel" class="score-panel"></div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-creativity">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-creativity">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-creativity">
+      <h3>The science</h3>
+      <p>
+        Alt Uses is based on the Alternate Uses Task, one of the most widely used tests of divergent thinking:
+        producing many different ideas from one starting point. It is usually scored on three things, and so is this game.
+        Fluency is how many ideas you produce. Flexibility is how many different types of idea you cover. Originality is how rare your ideas are.
+      </p>
+      <p>
+        Here, originality compares your idea with a list of well-known uses and with what other players have written:
+        a known or often-repeated idea scores 0, a rare one scores 10, a brand new one scores 20. Flexibility counts the idea
+        types you used (tools, art, toys, food and so on), found by looking for key words.
+      </p>
+      <p>
+        Honest note: these are rough automatic measures. Rarity is not the same as quality, the type matching can miss
+        unusual wording, and early on, with few players, many ideas will look "unique". Divergent thinking is also only one part of creativity.
+        There is some evidence that practicing idea generation helps on similar tasks, but it is not proof of a general creativity boost.
+      </p>
+      <p class="cite">
+        Guilford (1967), The Nature of Human Intelligence. Torrance (1966), Torrance Tests of Creative Thinking.
+        Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/alt-uses/alt-uses.js') }}"></script>
+{% endblock %}

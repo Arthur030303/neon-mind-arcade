@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-from app import db
+from app import db, ideas
 from app.boards import BOARDS, board_label, check_submission, clean_name
 
 BASE = Path(__file__).parent
@@ -64,6 +64,12 @@ def tower_planner(request: Request):
 def spaced_recall(request: Request):
     """Render the Spaced Recall game."""
     return templates.TemplateResponse(request, "spaced-recall.html")
+
+
+@app.get("/games/alt-uses")
+def alt_uses(request: Request):
+    """Render the Alt Uses game."""
+    return templates.TemplateResponse(request, "alt-uses.html")
 
 
 @app.get("/games/n-back")
@@ -130,3 +136,33 @@ def api_add_score(item: ScoreIn, request: Request):
         "top": stats["top"],
         "personal_best": item.score >= stats["best"],
     }
+
+
+class IdeasIn(BaseModel):
+    """The ideas a player wrote for one object in one round."""
+
+    subject: str
+    ideas: list[str]
+
+
+@app.post("/api/ideas")
+def api_ideas(payload: IdeasIn, request: Request):
+    """Rate how rare each idea is compared with what other players wrote, then remember them."""
+    if payload.subject not in ideas.SEEDS:
+        raise HTTPException(status_code=422, detail="Unknown object.")
+    if len(payload.ideas) > ideas.MAX_IDEAS:
+        raise HTTPException(status_code=422, detail="Too many ideas.")
+
+    client = "ideas:" + (request.client.host if request.client else "unknown")
+    now = time.monotonic()
+    if now - _last_post.get(client, 0) < 5:
+        raise HTTPException(status_code=429, detail="Too many rounds too quickly.")
+    _last_post[client] = now
+
+    norms = [ideas.normalize(text) for text in payload.ideas]
+    counts = db.idea_counts(payload.subject, {n for n in norms if ideas.usable(n)})
+    results = [
+        {"rarity": ideas.rarity(payload.subject, n, counts.get(n, 0))} for n in norms
+    ]
+    db.record_ideas(payload.subject, {n for n in norms if ideas.usable(n)})
+    return {"results": results}

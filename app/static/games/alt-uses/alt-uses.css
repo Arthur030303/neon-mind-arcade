@@ -1,0 +1,108 @@
+/* Alt Uses: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.card {
+  max-width: 44rem;
+  margin: 0 0 var(--space-5);
+  padding: var(--space-5);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-top: 4px solid var(--creativity);
+  border-radius: var(--radius-lg);
+}
+.card-tag {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--creativity);
+  border: var(--border) solid var(--creativity);
+  border-radius: 999px;
+  padding: 2px var(--space-3);
+}
+
+.timer {
+  height: 8px;
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  background: var(--night-700);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--creativity);
+  box-shadow: var(--glow-soft) var(--creativity);
+}
+
+.object {
+  font-size: var(--display-xl);
+  color: var(--creativity);
+  text-shadow: 0 0 16px var(--creativity);
+  margin: 0 0 var(--space-5);
+  text-transform: capitalize;
+}
+
+.idea-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.idea-row .field { flex: 1 1 16rem; }
+
+.msg { min-height: 1.8em; margin: var(--space-3) 0; font-size: var(--text-sm); color: var(--danger); }
+.msg.is-ok { color: var(--success); }
+
+/* The ideas you have written this round */
+.idea-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.idea-list li {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  background: var(--night-700);
+  border: var(--border) solid var(--night-600);
+  border-radius: 999px;
+  animation: pop 160ms var(--ease);
+}
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0.4; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Round results */
+.results-title { font-size: var(--display-md); }
+.results-list { padding: 0; margin: 0 0 var(--space-4); list-style: none; }
+.results-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--night-700);
+}
+.results-list .idea-text { flex: 1 1 12rem; }
+.chip {
+  font-size: var(--text-xs);
+  padding: 1px var(--space-3);
+  border: var(--border) solid var(--night-600);
+  border-radius: 999px;
+  color: var(--text-dim);
+}
+.chip.unique { color: var(--creativity); border-color: var(--creativity); box-shadow: var(--glow-soft) color-mix(in srgb, var(--creativity) 50%, transparent); }
+.chip.rare   { color: var(--memory);     border-color: var(--memory); }
+.pts { font-family: var(--font-display); font-size: var(--display-sm); color: var(--text-dim); min-width: 4ch; text-align: right; }
+.results-sum { font-family: var(--font-display); font-size: var(--display-sm); line-height: 1.8; }
+
+.actions, .end-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5rem; flex: 1; }
+}
