@@ -72,6 +72,12 @@ def alt_uses(request: Request):
     return templates.TemplateResponse(request, "alt-uses.html")
 
 
+@app.get("/games/neon-lanes")
+def neon_lanes(request: Request):
+    """Render the Neon Lanes game."""
+    return templates.TemplateResponse(request, "neon-lanes.html")
+
+
 @app.get("/games/n-back")
 def n_back(request: Request):
     """Render the N-Back game."""

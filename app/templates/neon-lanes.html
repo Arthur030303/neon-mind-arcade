@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Neon Lanes - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/neon-lanes/neon-lanes.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-attention">
+  <div class="container">
+    <h1>Neon Lanes</h1>
+    <p class="dim">Steer between lanes and dodge the traffic. Warning signs flash at the top before each wave. Every clean dodge makes you faster.</p>
+
+    <!-- Menu -->
+    <div id="menu" class="grid-cards">
+      <article class="game-card skill-attention">
+        <span class="badge">Cruise</span>
+        <h3>3 lanes</h3>
+        <p>A tight three-lane road. Quick decisions with only a few places to go.</p>
+        <button class="btn skill-attention" data-mode="cruise">Play cruise</button>
+      </article>
+
+      <article class="game-card skill-memory">
+        <span class="badge">Highway</span>
+        <h3>5 lanes</h3>
+        <p>A wide road with more room to be wrong. Gaps open and close across the whole width.</p>
+        <button class="btn skill-memory" data-mode="highway">Play highway</button>
+      </article>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-attention"><div class="stat-value" id="hud-level">1</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-lives">3</div><div class="stat-label">Lives</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-streak">0</div><div class="stat-label">Clean dodges</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-speed">50</div><div class="stat-label">Speed</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <canvas id="road" class="road" aria-label="Neon Lanes game. Use the left and right arrow keys or the on-screen buttons to change lane."></canvas>
+
+      <div class="touch-controls">
+        <button id="btn-left" class="btn skill-attention touch" type="button" aria-label="Move left">Left</button>
+        <button id="btn-right" class="btn skill-attention touch" type="button" aria-label="Move right">Right</button>
+      </div>
+      <p class="dim hint">Left and right arrow keys (or A and D) change lane. P pauses.</p>
+
+      <div class="actions">
+        <button id="pause" class="btn btn-ghost skill-attention" type="button">Pause</button>
+        <button id="quit" class="btn btn-ghost skill-attention" type="button">Quit to menu</button>
+      </div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-attention"><div class="stat-value" id="end-waves">0</div><div class="stat-label">Waves dodged</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="end-level">1</div><div class="stat-label">Level reached</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="end-speed">0</div><div class="stat-label">Top speed</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+      </div>
+      <div id="score-panel" class="score-panel"></div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-attention">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-attention">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-attention">
+      <h3>The science</h3>
+      <p>
+        Neon Lanes trains processing speed: how quickly you can take in what is on the screen and respond. It combines
+        choice reaction (which lane is open?) with visual attention (spotting the warning signs and the gaps). Every clean dodge speeds
+        the road up and every level shrinks your warning time, so the task stays at the edge of your ability.
+      </p>
+      <p>
+        The road is always fair: every wave leaves an opening you can reach from the last one. If you crash, it is because you were
+        too slow, not because the game cheated.
+      </p>
+      <p>
+        Honest note: the strongest research on speed-of-processing training comes from the ACTIVE trial, which used a
+        different task (Useful Field of View) with older adults, and found benefits that lasted for years. A lane-dodging game is
+        a simpler task that has not been tested the same way. You will reliably get faster at this game. Whether that carries over to
+        everyday life, such as driving, is not proven.
+      </p>
+      <p class="cite">
+        Ball et al. (2002), JAMA. Rebok et al. (2014), Journal of the American Geriatrics Society. Edwards et al. (2017),
+        Alzheimer's and Dementia: Translational Research and Clinical Interventions. Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/neon-lanes/lanes-logic.js') }}"></script>
+<script src="{{ url_for('static', path='games/neon-lanes/neon-lanes.js') }}"></script>
+{% endblock %}

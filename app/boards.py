@@ -38,6 +38,12 @@ BOARDS = {
         "max_score": {"quick": 3000, "classic": 5000},
         "max_level": {"quick": 200, "classic": 200},
     },
+    "neon-lanes": {
+        "label": "Neon Lanes",
+        "modes": {"cruise": "Cruise (3 lanes)", "highway": "Highway (5 lanes)"},
+        "max_score": {"cruise": 1_500_000, "highway": 1_500_000},
+        "max_level": {"cruise": 1000, "highway": 1000},
+    },
     "n-back": {
         "label": "N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},

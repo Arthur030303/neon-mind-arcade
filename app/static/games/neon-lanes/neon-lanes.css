@@ -1,0 +1,39 @@
+/* Neon Lanes: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.road {
+  display: block;
+  width: min(100%, 24rem);
+  aspect-ratio: 2 / 3;
+  margin: 0 0 var(--space-4);
+  background: var(--night-900);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-lg);
+  touch-action: none;       /* taps steer the car instead of scrolling the page */
+}
+
+/* On-screen buttons, only shown on touch screens */
+.touch-controls {
+  display: none;
+  width: min(100%, 24rem);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.touch-controls .touch { flex: 1; min-height: 64px; }
+@media (pointer: coarse) {
+  .touch-controls { display: flex; }
+}
+
+.hint { font-size: var(--text-sm); }
+
+.actions, .end-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5rem; flex: 1; }
+}
