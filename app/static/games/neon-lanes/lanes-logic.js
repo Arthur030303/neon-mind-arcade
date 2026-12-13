@@ -2,8 +2,10 @@
  *
  * The road has 3 or 5 lanes. Waves of obstacles scroll down. Each wave leaves a gap of open lanes,
  * and signs at the top warn you which lanes are blocked a moment before the wave appears.
- * Fair by construction: the open lanes of each wave are a single block, and every open lane of one
- * wave is within one lane of an open lane of the next, so there is always a way through.
+ * Fair by construction: every open lane of one wave is within one lane of an open lane of the next,
+ * so there is always a way through. The open lanes do NOT have to touch each other, so any lane can
+ * be blocked at any time, including the middle one, from the very first wave.
+ * Planning happens just before a wave's warning sign, so the game can react to a player who stays put.
  *
  * Coordinates: y is a fraction of the screen height (0 = top, 1 = bottom). Lanes are 0..lanes-1.
  */
@@ -39,7 +41,7 @@
     return {
       gap: Math.max(0.6, 1.5 - 0.06 * (level - 1)),              // seconds between waves
       warn: Math.max(0.2, 1.0 - 0.05 * (level - 1)),             // how early the signs appear
-      openWidth: clamp(Math.round(lanes * (1 - density)), 1, lanes - 1),
+      openWidth: clamp(Math.round(lanes * (1 - density)), 1, lanes - 1),   // how many lanes stay open
     };
   }
 
@@ -65,7 +67,10 @@
       playerPos: middle,       // where the car is drawn (moves smoothly towards playerLane)
       invulnerableUntil: 0,
       nextSpawnAt: FIRST_WAVE_AT,
-      lastOpen: { start: 0, width: lanes },   // at the start every lane counts as open
+      lastOpen: Array.from({ length: lanes }, (_, i) => i),   // at the start every lane counts as open
+      wavesPlanned: 0,
+      stillWaves: 0,           // waves in a row that the player dodged without changing lane
+      lastClearLane: null,
       waves: [],
       obstacles: [],
       nextId: 1,
@@ -73,30 +78,49 @@
     };
   }
 
-  // Plan the open lanes of the next wave so there is always a way through from the previous one
-  function planOpen(world, width) {
-    const { lanes, lastOpen } = world;
-    const prevEnd = lastOpen.start + lastOpen.width - 1;
-    // the opening may shrink by at most 2 lanes per wave, which keeps a way through possible
-    const w = clamp(width, Math.max(1, lastOpen.width - 2), lanes - 1);
-    // every previous open lane must be within one lane of the new open block:
-    //   new start <= previous start + 1   and   new end >= previous end - 1
-    const low = Math.max(0, prevEnd - w);
-    const high = Math.min(lanes - w, lastOpen.start + 1);
-    const start = low + Math.floor(world.rng() * (high - low + 1));
-    return { start, width: w };
+  // All ways to leave `width` lanes open so that every lane that was open in the previous wave
+  // has an open lane next to it (or is open itself). That is what keeps the road fair.
+  function validOpenSets(lanes, prevOpen, width) {
+    const sets = [];
+    for (let mask = 1; mask < (1 << lanes) - 1; mask++) {
+      const open = [];
+      for (let lane = 0; lane < lanes; lane++) if (mask & (1 << lane)) open.push(lane);
+      if (open.length !== width) continue;
+      if (prevOpen.every((x) => open.some((y) => Math.abs(x - y) <= 1))) sets.push(open);
+    }
+    return sets;
   }
 
   function planWave(world) {
-    const d = difficulty(world.level, world.lanes);
-    // a little variety in how wide the opening is
+    const { lanes } = world;
+    const d = difficulty(world.level, lanes);
     const r = world.rng();
-    const wanted = d.openWidth + (r < 0.2 ? 1 : r > 0.85 ? -1 : 0);
-    const open = planOpen(world, wanted);
-    const blocked = [];
-    for (let lane = 0; lane < world.lanes; lane++) {
-      if (lane < open.start || lane >= open.start + open.width) blocked.push(lane);
+    // a little variety in how wide the opening is (but none on the very first wave)
+    const variety = world.wavesPlanned === 0 ? 0 : r < 0.2 ? 1 : r > 0.85 ? -1 : 0;
+    let width = clamp(d.openWidth + variety, 1, lanes - 1);
+
+    // find the smallest allowed opening at least this wide (a wider one always exists)
+    let sets = [];
+    while (!sets.length && width <= lanes - 1) {
+      sets = validOpenSets(lanes, world.lastOpen, width);
+      width += 1;
     }
+
+    // First wave: block the middle lane, so the player learns the signs straight away.
+    // Later: if the player has been sitting in one lane, block that lane.
+    const middle = Math.floor(lanes / 2);
+    let avoid = null;
+    if (world.wavesPlanned === 0) avoid = middle;
+    else if (world.stillWaves >= 2) avoid = world.playerLane;
+    if (avoid !== null) {
+      const preferred = sets.filter((open) => !open.includes(avoid));
+      if (preferred.length) sets = preferred;
+    }
+
+    const open = sets[Math.floor(world.rng() * sets.length)];
+    const blocked = [];
+    for (let lane = 0; lane < lanes; lane++) if (!open.includes(lane)) blocked.push(lane);
+
     const wave = {
       id: world.nextId++,
       spawnAt: world.nextSpawnAt,
@@ -110,6 +134,7 @@
       kinds: blocked.map(() => (world.rng() < 0.5 ? "barrier" : "car")),
     };
     world.lastOpen = open;
+    world.wavesPlanned += 1;
     world.nextSpawnAt += d.gap;
     world.waves.push(wave);
   }
@@ -124,8 +149,8 @@
     if (world.status !== "running") return;
     world.time += dt;
 
-    // keep a few waves planned ahead
-    while (world.waves.filter((w) => !w.spawned).length < 3) planWave(world);
+    // plan each wave just before its warning sign (so the plan can react to what the player is doing)
+    while (world.time >= world.nextSpawnAt - difficulty(world.level, world.lanes).warn - 0.01) planWave(world);
 
     world.waves.forEach((wave) => {
       if (!wave.signed && world.time >= wave.signAt) {
@@ -187,6 +212,8 @@
   function clearWave(world, wave) {
     wave.cleared = true;
     world.wavesCleared += 1;
+    world.stillWaves = world.playerLane === world.lastClearLane ? world.stillWaves + 1 : 0;
+    world.lastClearLane = world.playerLane;
     const multiplier = 1 + Math.min(world.streak, 20) * 0.05;
     world.score += Math.round(10 * Math.min(world.level, 20) * multiplier);
     world.streak += 1;
