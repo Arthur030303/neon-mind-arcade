@@ -161,6 +161,16 @@ window.NeonAudio = (() => {
     }
   }
 
+  // A single note that is part of a game (for example a stimulus). It plays even if sound effects are off.
+  function playTone(freq, dur, type, vol) {
+    if (!ensure()) return;
+    try {
+      tone({ freq, dur: dur || 0.4, type: type || "sine", vol: vol || 0.2 });
+    } catch (err) {
+      /* never let a sound break a game */
+    }
+  }
+
   // ---------- Music: a slow synthwave loop (Am - F - C - G) ----------
   const EIGHTH = 60 / 92 / 2;                      // 92 bpm
   const CHORDS = [
@@ -270,5 +280,5 @@ window.NeonAudio = (() => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  return { play, setSfx, setMusic, get prefs() { return { ...prefs }; } };
+  return { play, tone: playTone, setSfx, setMusic, get prefs() { return { ...prefs }; } };
 })();

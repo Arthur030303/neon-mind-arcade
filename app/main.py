@@ -78,6 +78,12 @@ def neon_lanes(request: Request):
     return templates.TemplateResponse(request, "neon-lanes.html")
 
 
+@app.get("/games/dual-n-back")
+def dual_n_back(request: Request):
+    """Render the Dual N-Back game."""
+    return templates.TemplateResponse(request, "dual-n-back.html")
+
+
 @app.get("/games/n-back")
 def n_back(request: Request):
     """Render the N-Back game."""

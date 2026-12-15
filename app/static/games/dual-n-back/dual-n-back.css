@@ -1,0 +1,67 @@
+/* Dual N-Back: game-specific styles. Uses tokens.css and components.css. */
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* Sound choice on the menu */
+.audio-choice {
+  max-width: 40rem;
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background: var(--night-800);
+  border: var(--border) dashed var(--night-600);
+  border-radius: var(--radius-md);
+}
+.audio-choice legend { padding: 0 var(--space-2); color: var(--text-dim); }
+.audio-choice label { display: block; padding: var(--space-2) 0; cursor: pointer; }
+.audio-choice input { accent-color: var(--memory); margin-right: var(--space-2); }
+.audio-test { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.fine { font-size: var(--text-xs); margin: var(--space-3) 0 0; }
+
+.nback-progress { max-width: 26rem; margin: 0 0 var(--space-4); }
+
+.status { font-size: var(--text-lg); min-height: 3em; max-width: 44rem; }
+.detail { min-height: 1.6em; }
+
+.board-frame {
+  width: min(100%, 22rem);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3);
+  background: var(--night-800);
+  border: var(--border) solid var(--night-600);
+  border-radius: var(--radius-lg);
+}
+.nback-board { width: 100%; gap: var(--space-3); }
+.nback-board .tile { pointer-events: none; min-width: 0; min-height: 0; }
+
+/* The middle cell is not a position. It only shows the letter in "letters on screen" mode. */
+.tile.is-center {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: var(--border) dashed var(--night-600);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--learning);
+  text-shadow: 0 0 14px var(--learning);
+}
+
+/* Two match buttons that flash to show how the last step went */
+.match-row { display: flex; flex-wrap: wrap; gap: var(--space-3); width: min(100%, 22rem); margin-bottom: var(--space-3); }
+.match { flex: 1 1 9rem; min-height: 64px; font-size: var(--display-sm); }
+.match .key-hint { font-family: var(--font-body); font-size: var(--text-xs); opacity: 0.7; }
+.match.is-pressed { transform: translateY(3px); filter: brightness(1.25); }
+.match[data-feedback="hit"]   { outline: 3px solid var(--success); outline-offset: 3px; }
+.match[data-feedback="miss"]  { outline: 3px solid var(--creativity); outline-offset: 3px; }
+.match[data-feedback="false"] { outline: 3px solid var(--danger); outline-offset: 3px; }
+
+.hint { font-size: var(--text-sm); max-width: 28rem; }
+.end-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+@media (max-width: 30rem) {
+  .hud .stat { min-width: 5rem; flex: 1; }
+}

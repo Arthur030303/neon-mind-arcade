@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Dual N-Back - Neon Mind Arcade{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', path='games/dual-n-back/dual-n-back.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section skill-memory">
+  <div class="container">
+    <h1>Dual N-Back</h1>
+    <p class="dim">Two streams at once. A square lights up in one of 8 places, and you hear a letter. Is either one the same as N steps ago?</p>
+
+    <!-- Menu -->
+    <div id="menu">
+      <fieldset class="audio-choice">
+        <legend>How should the letters be presented?</legend>
+        <label><input type="radio" name="audio" id="audio-speech" value="speech" checked> Spoken letters (the classic way)</label>
+        <label><input type="radio" name="audio" id="audio-tones" value="tones"> Tones (8 different notes)</label>
+        <label><input type="radio" name="audio" id="audio-visual" value="visual"> Letters on screen (no sound needed)</label>
+        <div class="audio-test">
+          <button id="test-sound" class="btn btn-ghost skill-memory" type="button">Test it</button>
+          <span id="audio-note" class="dim" role="status"></span>
+        </div>
+        <p class="dim fine">The letters are part of the game, so they play even if Sound effects are switched off at the top of the page.</p>
+      </fieldset>
+
+      <div class="grid-cards">
+        <article class="game-card skill-memory">
+          <span class="badge">Warm-up</span>
+          <h3>Start at 1-back</h3>
+          <p>Compare each square and letter with the one just before. A gentle way to learn the controls.</p>
+          <button class="btn skill-memory" data-start="1">Play warm-up</button>
+        </article>
+
+        <article class="game-card skill-learning">
+          <span class="badge">Standard</span>
+          <h3>Start at 2-back</h3>
+          <p>Two steps back on both streams. The classic dual n-back starting point.</p>
+          <button class="btn skill-learning" data-start="2">Play standard</button>
+        </article>
+
+        <article class="game-card skill-attention">
+          <span class="badge">Hard</span>
+          <h3>Start at 3-back</h3>
+          <p>Three steps back, with near-miss lures. For players who already know the task.</p>
+          <button class="btn skill-attention" data-start="3">Play hard</button>
+        </article>
+      </div>
+    </div>
+
+    <!-- Game -->
+    <div id="game" hidden>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="hud-n">2-back</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="hud-strikes">0/3</div><div class="stat-label">Strikes</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="hud-combo">0</div><div class="stat-label">Clean steps</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-best">0</div><div class="stat-label">Best</div></div>
+      </div>
+
+      <div class="progress skill-memory nback-progress" id="progress" role="progressbar" aria-label="Block progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+
+      <p id="status" class="status" role="status" aria-live="polite">Get ready</p>
+      <p id="detail" class="dim detail"></p>
+
+      <div class="board-frame">
+        <div id="board" class="tile-grid nback-board" style="--cols: 3;"></div>
+      </div>
+
+      <div class="match-row">
+        <button id="match-pos" class="btn match skill-memory" type="button">Position <span class="key-hint">(A)</span></button>
+        <button id="match-snd" class="btn match skill-learning" type="button"><span id="snd-label">Sound</span> <span class="key-hint">(L)</span></button>
+      </div>
+      <p class="dim hint">Press only when a stream matches. A or the left arrow is position, L or the right arrow is sound.</p>
+
+      <div><button id="quit" class="btn btn-ghost skill-memory">Quit to menu</button></div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end" hidden>
+      <h2 id="end-title">Game over</h2>
+      <p id="end-text" class="dim"></p>
+      <div class="hud">
+        <div class="stat skill-memory"><div class="stat-value" id="end-n">2</div><div class="stat-label">Highest N-back</div></div>
+        <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
+        <div class="stat skill-problem"><div class="stat-value" id="end-pos">0%</div><div class="stat-label">Position accuracy</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="end-snd">0%</div><div class="stat-label">Sound accuracy</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="end-blocks">0</div><div class="stat-label">Blocks played</div></div>
+      </div>
+      <div id="score-panel" class="score-panel"></div>
+      <div class="end-actions">
+        <button id="again" class="btn skill-memory">Play again</button>
+        <button id="to-menu" class="btn btn-ghost skill-memory">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="science-card skill-memory">
+      <h3>The science</h3>
+      <p>
+        Dual n-back asks you to hold two moving streams in working memory at once, update both every step, and compare the
+        newest item in each with the one N steps back. It follows the classic protocol: blocks of 20 scored steps, 6 position
+        matches and 6 sound matches per block (2 of them on the same step), and near-miss lures from 2-back on. After each block,
+        2 or fewer errors in each stream raises N, and 6 or more errors in either stream lowers it and costs a strike.
+      </p>
+      <p>
+        Honest note, because dual n-back is often described as a way to boost intelligence or learning. A famous 2008 study reported that
+        training on it raised fluid intelligence, but several later studies could not repeat that. A 2017 meta-analysis of 33 controlled trials
+        found that n-back training clearly improves performance on n-back tasks, gives small gains on some other working-memory tasks, and shows
+        little to no transfer to fluid intelligence. It also found that single and dual versions work about equally well. So the solid benefit
+        is getting better at holding and updating information in mind. Whether that helps everyday learning is not established.
+      </p>
+      <p class="cite">
+        Jaeggi, Buschkuehl, Jonides and Perrig (2008), PNAS. Soveri, Antfolk, Karlsson, Salo and Laine (2017), Psychonomic Bulletin and Review.
+        Redick et al. (2013), Journal of Experimental Psychology: General. Check the exact citations before publishing the repo.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='games/dual-n-back/dual-logic.js') }}"></script>
+<script src="{{ url_for('static', path='games/dual-n-back/dual-n-back.js') }}"></script>
+{% endblock %}

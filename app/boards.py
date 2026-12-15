@@ -44,6 +44,12 @@ BOARDS = {
         "max_score": {"cruise": 1_500_000, "highway": 1_500_000},
         "max_level": {"cruise": 1000, "highway": 1000},
     },
+    "dual-n-back": {
+        "label": "Dual N-Back",
+        "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},
+        "max_score": {"warmup": 3_000_000, "standard": 3_000_000, "hard": 3_000_000},
+        "max_level": {"warmup": 100, "standard": 100, "hard": 100},
+    },
     "n-back": {
         "label": "N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},
