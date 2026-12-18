@@ -20,6 +20,7 @@
   const LURE_SHARE = 0.5;
   const UP_AT_MOST = 2;       // each stream with at most this many errors in a block: level up
   const DOWN_AT_LEAST = 6;    // either stream with at least this many errors: strike and level down
+  const GHOST_LEVEL = 6;      // from this many cleared levels on, a dim decoy square flashes as well
 
   function shuffle(list, rng) {
     const out = list.slice();
@@ -31,7 +32,7 @@
   }
 
   // One stream of values (0..size-1). `matchAt` says which steps must match the value N steps back.
-  function makeStream(n, length, size, matchAt, rng) {
+  function makeStream(n, length, size, matchAt, rng, lureShare) {
     const values = [];
     for (let t = 0; t < length; t++) {
       if (t < n) {
@@ -45,7 +46,7 @@
       }
       // not a match: a lure (one step off) about half the time from 2-back on, otherwise any other value
       const lures = [values[t - n + 1], values[t - n - 1]].filter((v) => v !== undefined && v !== target);
-      if (n >= 2 && lures.length && rng() < LURE_SHARE) {
+      if (n >= 2 && lures.length && rng() < lureShare) {
         values.push(lures[Math.floor(rng() * lures.length)]);
       } else {
         let v;
@@ -56,8 +57,9 @@
     return values;
   }
 
-  function makeBlock(n, rng) {
+  function makeBlock(n, rng, options) {
     const random = rng || Math.random;
+    const lureShare = options && options.lureShare !== undefined ? options.lureShare : LURE_SHARE;
     const length = SCORED + n;
     const eligible = [];
     for (let t = n; t < length; t++) eligible.push(t);
@@ -69,8 +71,8 @@
     const posAt = new Set([...bothSteps, ...posOnly]);
     const soundAt = new Set([...bothSteps, ...soundOnly]);
 
-    const positions = makeStream(n, length, POSITIONS, posAt, random);
-    const letters = makeStream(n, length, LETTERS.length, soundAt, random);
+    const positions = makeStream(n, length, POSITIONS, posAt, random, lureShare);
+    const letters = makeStream(n, length, LETTERS.length, soundAt, random, lureShare);
     return {
       n,
       length,
@@ -94,5 +96,17 @@
     return "stay";
   }
 
-  return { LETTERS, POSITIONS, SCORED, MATCHES, UP_AT_MOST, DOWN_AT_LEAST, makeBlock, judge, blockOutcome };
+  // How hard things are, from the current N and the number of levels cleared so far in this run.
+  // Clearing a level never makes things easier again: speed, lures and decoys only go up.
+  function difficulty(n, level) {
+    return {
+      stepMs: Math.max(1500, 3000 - 100 * (n - 1) - 60 * level),    // time for each step
+      litMs: Math.max(350, 600 - 25 * level),                        // how long the square stays lit
+      lureShare: Math.min(0.85, 0.4 + 0.05 * level),                 // share of non-matches that are near-misses
+      ghost: level >= GHOST_LEVEL,                                   // a dim decoy square flashes too
+      speechRate: Math.min(1.5, 1.1 + 0.03 * level),                 // spoken letters get quicker
+    };
+  }
+
+  return { LETTERS, POSITIONS, SCORED, MATCHES, UP_AT_MOST, DOWN_AT_LEAST, GHOST_LEVEL, makeBlock, judge, blockOutcome, difficulty };
 });

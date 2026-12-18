@@ -9,7 +9,7 @@
 <section class="section skill-memory">
   <div class="container">
     <h1>Dual N-Back</h1>
-    <p class="dim">Two streams at once. A square lights up in one of 8 places, and you hear a letter. Is either one the same as N steps ago?</p>
+    <p class="dim">Two streams at once. A square lights up in one of 8 places, and you hear a letter. Is either one the same as N steps ago? The levels never run out: every level you clear makes the next one harder.</p>
 
     <!-- Menu -->
     <div id="menu">
@@ -52,7 +52,8 @@
     <!-- Game -->
     <div id="game" hidden>
       <div class="hud">
-        <div class="stat skill-memory"><div class="stat-value" id="hud-n">2-back</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-learning"><div class="stat-value" id="hud-level">1</div><div class="stat-label">Level</div></div>
+        <div class="stat skill-memory"><div class="stat-value" id="hud-n">2-back</div><div class="stat-label">Now playing</div></div>
         <div class="stat skill-attention"><div class="stat-value" id="hud-strikes">0/3</div><div class="stat-label">Strikes</div></div>
         <div class="stat skill-creativity"><div class="stat-value" id="hud-score">0</div><div class="stat-label">Score</div></div>
         <div class="stat skill-problem"><div class="stat-value" id="hud-combo">0</div><div class="stat-label">Clean steps</div></div>
@@ -86,7 +87,7 @@
         <div class="stat skill-creativity"><div class="stat-value" id="end-score">0</div><div class="stat-label">Score</div></div>
         <div class="stat skill-problem"><div class="stat-value" id="end-pos">0%</div><div class="stat-label">Position accuracy</div></div>
         <div class="stat skill-learning"><div class="stat-value" id="end-snd">0%</div><div class="stat-label">Sound accuracy</div></div>
-        <div class="stat skill-attention"><div class="stat-value" id="end-blocks">0</div><div class="stat-label">Blocks played</div></div>
+        <div class="stat skill-attention"><div class="stat-value" id="end-blocks">0</div><div class="stat-label">Levels cleared</div></div>
       </div>
       <div id="score-panel" class="score-panel"></div>
       <div class="end-actions">
@@ -106,6 +107,11 @@
         newest item in each with the one N steps back. It follows the classic protocol: blocks of 20 scored steps, 6 position
         matches and 6 sound matches per block (2 of them on the same step), and near-miss lures from 2-back on. After each block,
         2 or fewer errors in each stream raises N, and 6 or more errors in either stream lowers it and costs a strike.
+      </p>
+      <p>
+        The game is endless. Each level you clear raises N and also makes the pace faster, the squares flash for less time, near-miss
+        lures more common and the spoken letters quicker. From level 7 a dim decoy square flashes as well. Every third cleared level forgives one strike,
+        so a long run can keep going. Staying at the edge of your ability is the idea behind adaptive training.
       </p>
       <p>
         Honest note, because dual n-back is often described as a way to boost intelligence or learning. A famous 2008 study reported that

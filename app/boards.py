@@ -48,7 +48,7 @@ BOARDS = {
         "label": "Dual N-Back",
         "modes": {"warmup": "Warm-up", "standard": "Standard", "hard": "Hard"},
         "max_score": {"warmup": 3_000_000, "standard": 3_000_000, "hard": 3_000_000},
-        "max_level": {"warmup": 100, "standard": 100, "hard": 100},
+        "max_level": {"warmup": 1000, "standard": 1000, "hard": 1000},
     },
     "n-back": {
         "label": "N-Back",

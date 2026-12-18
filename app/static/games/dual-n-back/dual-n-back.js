@@ -10,7 +10,6 @@
   const Logic = window.DualLogic;
 
   const MAX_STRIKES = 3;
-  const LIT_MS = 600;                 // how long the square stays lit
   const FEEDBACK_MS = 300;
   const CELLS = [0, 1, 2, 3, 5, 6, 7, 8];       // the 8 grid cells that are positions (4 is the middle)
   const TONES = [262, 294, 330, 392, 440, 523, 587, 659];   // one note per letter
@@ -18,7 +17,8 @@
   const BEST_KEY = (mode) => `nma.dualNBack.best.${mode}`;
   const MODE_OF_START = { 1: "warmup", 2: "standard", 3: "hard" };
 
-  const stepMs = (n) => Math.max(2200, 3000 - (n - 1) * 100);   // full step length, faster at higher N
+  const LEVEL_BONUS = 50;             // points for clearing a level, times the level number
+  const STRIKE_BACK_EVERY = 3;        // every 3 cleared levels forgive one strike, so long runs can last
 
   const speechOk = typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
@@ -39,6 +39,7 @@
     score: $("hud-score"),
     combo: $("hud-combo"),
     best: $("hud-best"),
+    level: $("hud-level"),
   };
 
   const tiles = [];
@@ -79,12 +80,12 @@
     }
   }
 
-  function speak(letter) {
+  function speak(letter, rate) {
     try {
       window.speechSynthesis.cancel();
       const utterance = new window.SpeechSynthesisUtterance(letter);
       utterance.lang = "en-US";
-      utterance.rate = 1.1;
+      utterance.rate = rate || 1.1;
       utterance.volume = 1;
       window.speechSynthesis.speak(utterance);
     } catch (err) {
@@ -96,7 +97,7 @@
   function presentLetter(index) {
     const letter = Logic.LETTERS[index];
     if (audioMode === "speech") {
-      speak(letter);
+      speak(letter, state && state.diff ? state.diff.speechRate : 1.1);
     } else if (audioMode === "tones") {
       if (window.NeonAudio && window.NeonAudio.tone) window.NeonAudio.tone(TONES[index], 0.45, "sine", 0.22);
     } else {
@@ -148,6 +149,7 @@
 
   function updateHud() {
     hud.n.textContent = `${state.n}-back`;
+    hud.level.textContent = state.level + 1;
     hud.strikes.textContent = `${state.strikes}/${MAX_STRIKES}`;
     hud.score.textContent = state.score;
     hud.combo.textContent = state.combo;
@@ -174,6 +176,9 @@
       n: startN,
       startN,
       maxN: startN,
+      level: 0,                         // levels cleared so far (the endless ladder)
+      diff: Logic.difficulty(startN, 0),
+      notice: "",
       strikes: 0,
       score: 0,
       combo: 0,
@@ -195,13 +200,15 @@
   }
 
   function startBlock() {
-    state.block = Logic.makeBlock(state.n);
+    state.diff = Logic.difficulty(state.n, state.level);
+    state.block = Logic.makeBlock(state.n, undefined, { lureShare: state.diff.lureShare });
     state.t = 0;
     state.open = false;
     state.counts = { pos: emptyCounts(), snd: emptyCounts() };
     setProgress(0);
     updateHud();
-    detail.textContent = "";
+    detail.textContent = state.notice;
+    state.notice = "";
     const back = state.n === 1 ? "just before" : `${state.n} steps ago`;
     status.textContent =
       `${state.n}-back: press Position if the square is where it was ${back}. ` +
@@ -215,6 +222,13 @@
     const cell = CELLS[block.positions[t]];
 
     tiles[cell].classList.add("is-lit");
+    let ghostCell = null;
+    if (state.diff.ghost) {
+      // a dim decoy square flashes somewhere else: ignore it
+      const others = CELLS.filter((c) => c !== cell);
+      ghostCell = others[Math.floor(Math.random() * others.length)];
+      tiles[ghostCell].classList.add("is-ghost");
+    }
     presentLetter(block.letters[t]);
     state.pressed = { pos: false, snd: false };
     state.open = true;
@@ -223,9 +237,10 @@
 
     later(() => {
       tiles[cell].classList.remove("is-lit");
+      if (ghostCell !== null) tiles[ghostCell].classList.remove("is-ghost");
       if (audioMode === "visual") clearLetter();
-    }, LIT_MS);
-    later(endTrial, stepMs(state.n));
+    }, state.diff.litMs);
+    later(endTrial, state.diff.stepMs);
   }
 
   function press(stream) {
@@ -298,7 +313,18 @@
     if (outcome === "up") {
       state.n += 1;
       state.maxN = Math.max(state.maxN, state.n);
-      status.textContent = `${errors} Level up! Now ${state.n}-back.`;
+      state.level += 1;
+      const bonus = LEVEL_BONUS * state.level;
+      state.score += bonus;
+      let message = `${errors} Level ${state.level} cleared! +${bonus}. Now ${state.n}-back, and the pace picks up.`;
+      if (state.level % STRIKE_BACK_EVERY === 0 && state.strikes > 0) {
+        state.strikes -= 1;
+        message += " A strike is forgiven.";
+      }
+      status.textContent = message;
+      if (state.level === Logic.GHOST_LEVEL) {
+        state.notice = "New from now on: a dim decoy square also flashes. Ignore it, it is never a match.";
+      }
       sfx("levelup");
     } else if (outcome === "down") {
       state.strikes += 1;
@@ -335,7 +361,7 @@
     $("end-score").textContent = state.score;
     $("end-pos").textContent = `${accuracy(state.totals.pos)}%`;
     $("end-snd").textContent = `${accuracy(state.totals.snd)}%`;
-    $("end-blocks").textContent = state.blocks;
+    $("end-blocks").textContent = state.level;
     show("end");
 
     if (window.NeonScores) {
@@ -343,7 +369,7 @@
         game: "dual-n-back",
         mode,
         score: state.score,
-        level: state.maxN,
+        level: state.level,
       });
     }
   }
