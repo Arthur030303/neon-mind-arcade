@@ -22,9 +22,21 @@ BOARDS = {
     },
     "tower-planner": {
         "label": "Tower Planner",
-        "modes": {"classic": "Classic", "endless": "Endless"},
-        "max_score": {"classic": 4500, "endless": 500_000},
-        "max_level": {"classic": 12, "endless": 500},
+        "modes": {
+            "easy": "Easy",
+            "classic": "Normal",
+            "hard": "Hard",
+            "expert": "Expert",
+            "endless": "Endless",
+        },
+        "max_score": {
+            "easy": 3_500,
+            "classic": 4_500,
+            "hard": 6_200,
+            "expert": 7_900,
+            "endless": 500_000,
+        },
+        "max_level": {"easy": 12, "classic": 12, "hard": 12, "expert": 12, "endless": 500},
     },
     "spaced-recall": {
         "label": "Spaced Recall",

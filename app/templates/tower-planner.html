@@ -15,15 +15,21 @@
     <div id="menu" class="grid-cards">
       <article class="game-card skill-problem">
         <span class="badge">Classic</span>
-        <h3>12 puzzles</h3>
-        <p>Start with 3 balls and work up to 5. Solve all 12 puzzles before you run out of lives.</p>
-        <button class="btn skill-problem" data-mode="classic">Play classic</button>
+        <h3>12 puzzles, 4 levels</h3>
+        <p>Pick a difficulty and solve all 12 puzzles before you run out of lives. You can reset a puzzle, at a cost to its score.</p>
+        <div class="tier-row">
+          <button class="btn skill-memory" data-mode="easy">Easy</button>
+          <button class="btn skill-problem" data-mode="classic">Normal</button>
+          <button class="btn skill-creativity" data-mode="hard">Hard</button>
+          <button class="btn skill-attention" data-mode="expert">Expert</button>
+        </div>
+        <p class="dim tier-note">Easy: 3 balls. Normal: 3 to 5. Hard: 4 to 5 with fewer spare moves. Expert: up to 6 balls, almost no spare moves.</p>
       </article>
 
       <article class="game-card skill-attention">
         <span class="badge">Endless</span>
         <h3>How far can you plan?</h3>
-        <p>Every 3 puzzles the plans get longer, more balls join, and your spare moves shrink to zero.</p>
+        <p>Every 3 puzzles the plans get longer, more balls join (up to 6), and your spare moves shrink to zero. No resets here.</p>
         <button class="btn skill-attention" data-mode="endless">Play endless</button>
       </article>
     </div>
@@ -52,10 +58,11 @@
       </div>
 
       <p id="moves-info" class="moves-info"></p>
-      <p class="dim hint">Click a peg to pick up its top ball, then click where it should go. Keys 1, 2 and 3 work too.</p>
+      <p class="dim hint">Click a peg to pick up its top ball, then click where it should go. Keys 1, 2 and 3 work too. In the Classic levels, Reset (or R) puts the balls back at the start.</p>
 
       <div class="actions">
         <button id="continue" class="btn skill-problem" hidden>Next puzzle</button>
+        <button id="reset" class="btn btn-ghost skill-memory" hidden>Reset puzzle (R)</button>
         <button id="skip" class="btn btn-ghost skill-attention">Give up (lose a life)</button>
         <button id="quit" class="btn btn-ghost skill-problem">Quit to menu</button>
       </div>
@@ -92,7 +99,9 @@
       <p>
         The rules push you to plan instead of fumbling: your moves are counted, you only get a few spare
         moves above the minimum (the par), and those spare moves shrink as you level up. A perfect solve
-        uses exactly the minimum, and consecutive perfect solves build a score multiplier.
+        uses exactly the minimum with no reset, and consecutive perfect solves build a score multiplier.
+        In the Classic levels you may reset a puzzle if you realise your plan is wrong. Each reset takes 15% off that puzzle's
+        score (down to a minimum of 40%), so planning first is still the best strategy.
       </p>
       <p>
         Honest note: you will get better at these puzzles with practice. How much planning practice carries over

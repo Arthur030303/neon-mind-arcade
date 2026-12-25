@@ -13,7 +13,7 @@
   "use strict";
 
   // Peg capacities for each number of balls. 3 balls on (3,2,1) is the classic Tower of London.
-  const CAPS = { 3: [3, 2, 1], 4: [4, 3, 2], 5: [5, 3, 2] };
+  const CAPS = { 3: [3, 2, 1], 4: [4, 3, 2], 5: [5, 3, 2], 6: [6, 4, 3] };
 
   const toKey = (pegs) => pegs.map((p) => p.join("")).join("|");
   const fromKey = (key) => key.split("|").map((s) => (s ? s.split("").map(Number) : []));

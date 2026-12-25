@@ -134,3 +134,12 @@ button.peg::after {
   .pegs { --slot: 40px; gap: var(--space-2); }
   .arena { gap: var(--space-5); }
 }
+
+/* Difficulty buttons inside the Classic card */
+.tier-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: auto;
+}
+.tier-note { font-size: var(--text-xs); margin: 0; }
